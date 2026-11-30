@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Scenario (dev site): every stylesheet of the theme's components and of the Song List block is
-# labelled with a fingerprint of its own contents, so a changed stylesheet gets a new
-# address. A fixed version once labelled them all; the Site Editor, which loads them by address,
+# labeled with a fingerprint of its own contents, so a changed stylesheet gets a new
+# address. A fixed version once labeled them all; the Site Editor, which loads them by address,
 # showed an old look from the browser's copy until it was bypassed.
 #
 # WordPress registers a block's stylesheets when the block is rendered, so WP-CLI renders one block
@@ -58,7 +58,7 @@ check_line() {
   repository_file="$(repository_copy "$container_path")" || fail "$handle points outside the theme and plugins: $container_path"
   [[ -f "$repository_file" ]] || fail "$handle's file is not in the repository: $repository_file"
   fingerprint="$(md5sum "$repository_file" | cut -d' ' -f1)"
-  [[ "$label" == "$fingerprint" ]] || fail "$handle is labelled '$label', not its contents' fingerprint $fingerprint"
+  [[ "$label" == "$fingerprint" ]] || fail "$handle is labeled '$label', not its contents' fingerprint $fingerprint"
 }
 
 main() {
@@ -72,7 +72,7 @@ main() {
     count=$((count + 1))
   done <<<"$RUN_OUTPUT"
   ((count >= MINIMUM_STYLESHEETS)) || fail "only $count stylesheets listed, expected at least $MINIMUM_STYLESHEETS: $RUN_OUTPUT"
-  log "PASSED ($count stylesheets, each labelled by its contents)"
+  log "PASSED ($count stylesheets, each labeled by its contents)"
 }
 
 main "$@"

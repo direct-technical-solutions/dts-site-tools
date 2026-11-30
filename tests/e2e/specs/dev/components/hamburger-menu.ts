@@ -25,9 +25,9 @@ export async function unreachableLinks(panel: Locator): Promise<string[]> {
 		elements
 			.filter((link) => {
 				const rect = link.getBoundingClientRect();
-				const centre = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+				const center = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
 				const isInWindow = rect.top >= 0 && rect.bottom <= window.innerHeight && rect.width > 0;
-				return !isInWindow || !(centre !== null && link.contains(centre));
+				return !isInWindow || !(center !== null && link.contains(center));
 			})
 			.map((link) => link.textContent?.trim() ?? '(no text)'),
 	);

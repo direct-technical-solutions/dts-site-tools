@@ -9,7 +9,7 @@ import { CLOSE_MENU_BUTTON, OPEN_MENU_BUTTON, OPEN_MENU_PANEL, PHONE, TAP_BELOW_
 // marks the page being shown, the header is slimmer on phones, a page that ends with a panel has
 // the same space before the footer as a page that ends with text, and the hamburger menu on a
 // phone opens over the whole window with the header still frosted. The header is on
-// every page, so its behaviour is checked on the front page, which every site has; the menu's mark
+// every page, so its behavior is checked on the front page, which every site has; the menu's mark
 // on every page in it, and the space before the footer across every page.
 const HEADER = 'header.wp-block-template-part';
 const FRONT_PAGE = '/';
@@ -103,7 +103,7 @@ test('the header is slimmer on a phone than on a computer', async ({ page }) => 
 // of WordPress's fixed menu panel, so the open panel was trapped in the header strip. Now the panel
 // drops down from under the header at the right, only as tall and as wide as its links, with the
 // page visible below and beside it (the user's choice): the close button takes the menu button's place, every link is the element the
-// browser finds at its own centre (so a tap reaches it), and the close button, Escape and a tap on
+// browser finds at its own center (so a tap reaches it), and the close button, Escape and a tap on
 // the page below each close it.
 test('the hamburger menu drops down under the header on a phone, every link reachable', async ({ page }) => {
 	const panel = await openPhoneMenu(page);

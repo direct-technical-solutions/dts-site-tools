@@ -59,7 +59,7 @@ for (const width of WIDTHS) {
 }
 
 for (const path of PAGES_WITH_PANELS) {
-	test(`${path} on a wide screen: each panel is the frame's width, centred, not the screen's`, async ({ page }) => {
+	test(`${path} on a wide screen: each panel is the frame's width, centered, not the screen's`, async ({ page }) => {
 		await page.setViewportSize({ width: WIDE_SCREEN, height: 900 });
 		await page.goto(path);
 		const frameWidth = await themeLength(page, 'var(--wp--style--global--wide-size)');

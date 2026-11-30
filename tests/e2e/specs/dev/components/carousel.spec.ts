@@ -3,7 +3,7 @@ import { EXAMPLE_PATHS, pagesUsing } from '../helpers/test-pages';
 
 // Protects the CSS-only carousel, of which a page may have several: its
 // slides sit side by side in one row that scrolls sideways and snaps, the first and last slides
-// can sit in the middle like the others, it is a labelled region for screen readers, the native
+// can sit in the middle like the others, it is a labeled region for screen readers, the native
 // "next" button (Chromium, the test browser) brings the row exactly to its end and then hides (the
 // user found it showing at the last video in one browser), and visitors who ask for less motion
 // get no glide. Checked on every page with a carousel; the rules about
@@ -48,7 +48,7 @@ for (const path of PAGES_WITH_CAROUSELS) {
 
 		// The current video sits in the middle with equal parts of its neighbours showing (the
 		// user), the first and last included, which needs the spacers before and after them.
-		test('at the start the first slide is centred, and at the end the last one is', async ({ page }) => {
+		test('at the start the first slide is centered, and at the end the last one is', async ({ page }) => {
 			const row = await openCarousel(page, path);
 			for (const end of ['start', 'end'] as const) {
 				const sides = await row.evaluate((element, which) => {

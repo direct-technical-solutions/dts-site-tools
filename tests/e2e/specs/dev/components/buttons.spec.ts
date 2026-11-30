@@ -25,8 +25,8 @@ async function tabTo(page: Page, target: Locator): Promise<void> {
 	throw new Error(`the button was not reached within ${MAXIMUM_TABS} presses of Tab`);
 }
 
-function relativeLuminance(colour: string): number {
-	const channels = (colour.match(/[\d.]+/g) ?? []).slice(0, 3).map((value) => Number(value) / 255);
+function relativeLuminance(color: string): number {
+	const channels = (color.match(/[\d.]+/g) ?? []).slice(0, 3).map((value) => Number(value) / 255);
 	const [red = 0, green = 0, blue = 0] = channels.map((value) =>
 		value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4,
 	);
@@ -49,11 +49,11 @@ async function expectClearRing(page: Page, bandSelector: string, where: string):
 	await tabTo(page, button);
 	const ring = await button.evaluate((element) => {
 		const style = getComputedStyle(element);
-		return { style: style.outlineStyle, width: parseFloat(style.outlineWidth), colour: style.outlineColor };
+		return { style: style.outlineStyle, width: parseFloat(style.outlineWidth), color: style.outlineColor };
 	});
 	expect(ring.style, `the ring is drawn, ${where}`).not.toBe('none');
 	expect(ring.width, `the ring is at least 2px, ${where}`).toBeGreaterThanOrEqual(MINIMUM_RING_WIDTH_PX);
-	expect(contrast(ring.colour, background), `the ring (${ring.colour}) against ${background}, ${where}`).toBeGreaterThanOrEqual(MINIMUM_RING_CONTRAST);
+	expect(contrast(ring.color, background), `the ring (${ring.color}) against ${background}, ${where}`).toBeGreaterThanOrEqual(MINIMUM_RING_CONTRAST);
 }
 
 // The call to action comes from the page template, which no page file shows, so every page is

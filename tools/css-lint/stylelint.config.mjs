@@ -37,7 +37,7 @@ export default {
 		// !important starts an escalation with the framework's own styles; where WordPress's
 		// layout forces one, the exception is disabled in place with its reason.
 		'declaration-no-important': true,
-		// Colours come from the palette's tokens; named colours bypass them.
+		// Colors come from the palette's tokens; named colors bypass them.
 		'color-named': 'never',
 
 		// The WordPress CSS Coding Standards' formatting.
