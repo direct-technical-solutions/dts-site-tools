@@ -125,7 +125,7 @@ expect_unfiltered_html_for_administrators_only() {
 https://www.youtube.com/watch?v=probe0000
 </div></figure>
 <!-- /wp:embed -->'
-  local shortcode='[contact-form-7 id="1" title="Booking"]'
+  local shortcode='[contact-form-7 id="1" title="Contact form"]'
   local editor_stored admin_stored
   save_draft_as "$DEV_EDITOR_USER" "$embed
 $shortcode

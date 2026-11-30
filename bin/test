@@ -73,6 +73,17 @@ refuse_another_running_site() {
   exit 1
 }
 
+# A form file under its name from before tools 0.8.0 stops the run before the browser tests mount
+# config/contact-form-messages.json: Docker would create a missing one as an empty folder, in the
+# way of the rename.
+refuse_old_form_files() {
+  local problems
+  problems="$(site_packages_old_form_files_problem "$PROJECT_DIR/config")"
+  [[ -z "$problems" ]] && return 0
+  log "$(paste -sd ';' <<<"$problems")"
+  exit 1
+}
+
 # Names every folder left out, and a site without browser specs of its own, so no test is skipped
 # silently.
 log_left_out_folders() {
@@ -102,7 +113,7 @@ is_left_out_scenario() {
 }
 
 # The container sees only tests/e2e/ and, read-only, the site's own browser specs (its
-# tests/browser/, inside tests/e2e/ at specs/dev/site/, template plan T19), the booking form's
+# tests/browser/, inside tests/e2e/ at specs/dev/site/, template plan T19), the contact form's
 # messages, which a test expects the visitor to see, site.json, whose test pages the specs check
 # (template plan 1.2g), and the test pages' files (the site's tests/dev-content/), where the
 # component tests find the pages that use their component (1.3b). The folders left out reach
@@ -116,12 +127,12 @@ browser_tests() {
   mapfile -t site_specs_mount < <(site_browser_specs_mount_options)
   docker run --rm --network host -w /e2e \
     -v "$TOOLS_DIR/tests/e2e:/e2e" "${site_specs_mount[@]}" \
-    -v "$PROJECT_DIR/config/booking-form-messages.json:/config/booking-form-messages.json:ro" \
+    -v "$PROJECT_DIR/config/contact-form-messages.json:/config/contact-form-messages.json:ro" \
     -v "$SITE_SETTINGS_FILE:/config/site.json:ro" \
     -v "$SITE_DEV_CONTENT_DIR:/config/dev-content:ro" \
     -v "$NPM_CACHE_VOLUME:/root/.npm" \
     -e "DEV_BASE_URL=http://localhost:${DEV_SITE_PORT}" -e "DEV_MAIL_URL=http://localhost:${DEV_MAIL_UI_PORT}" \
-    -e BOOKING_FORM_MESSAGES=/config/booking-form-messages.json \
+    -e CONTACT_FORM_MESSAGES=/config/contact-form-messages.json \
     -e SITE_SETTINGS=/config/site.json -e DEV_CONTENT=/config/dev-content \
     -e "TESTS_LEFT_OUT=$tests_left_out" \
     -e DEV_ADMIN_USER -e DEV_ADMIN_PASSWORD -e DEV_ADMIN_EMAIL \
@@ -177,6 +188,7 @@ run_all_tests() {
 main() {
   load_site_volume_names || exit 1
   load_settings
+  refuse_old_form_files
   refuse_another_running_site
   # Written again for the site the guard just found running: bin/check and bin/screenshots write
   # it for this repository's site, and the scenario checks reach the dev site through it.

@@ -199,8 +199,9 @@ expect_explanation_difference() {
 # bin/dev-site's refusals, and the site packages' rules, tried on known examples
 # (tests/tools/dev-site/): an update that changes more than WordPress.org plugins (it may not merge
 # itself), a download from outside WordPress.org, a theme with no folder, a test page without its
-# content file, a plugin it cannot install, and the booking form without its plugin are each
-# refused, naming what is wrong; the good examples are accepted.
+# content file, a plugin it cannot install, the contact form without its plugin, and the form's
+# files under their names from before tools 0.8.0 are each refused, naming what is wrong; the good
+# examples are accepted.
 dev_site_refusals_refuse_bad_examples() {
   local failed=0
   site_folder_refusals_refuse_bad_examples || failed=1
@@ -235,9 +236,13 @@ site_package_refusals_refuse_bad_examples() {
   expect_refusal "lock-with-other-plugin.json" "example-vendor/other-plugin" \
     "$(site_packages_unsupported_plugins "$examples/lock-with-other-plugin.json")" || failed=1
   expect_refusal "lock-without-form-plugin.json" "$FORM_PLUGIN_PACKAGE" \
-    "$(site_packages_booking_form_problem "$examples/booking-form.txt" "$examples/lock-without-form-plugin.json")" || failed=1
+    "$(site_packages_contact_form_problem "$examples/contact-form.txt" "$examples/lock-without-form-plugin.json")" || failed=1
   expect_acceptance "lock-with-form-plugin.json" \
-    "$(site_packages_unsupported_plugins "$good")$(site_packages_booking_form_problem "$examples/booking-form.txt" "$good")$(site_packages_download_problems "$good")" || failed=1
+    "$(site_packages_unsupported_plugins "$good")$(site_packages_contact_form_problem "$examples/contact-form.txt" "$good")$(site_packages_download_problems "$good")" || failed=1
+  expect_refusal "old-form-names/booking-form.txt" "config/booking-form.txt" \
+    "$(site_packages_old_form_files_problem "$examples/old-form-names")" || failed=1
+  expect_acceptance "the contact form's files under their own names" \
+    "$(site_packages_old_form_files_problem "$examples")" || failed=1
   dts_plugin_refusals_refuse_bad_examples || failed=1
   return "$failed"
 }

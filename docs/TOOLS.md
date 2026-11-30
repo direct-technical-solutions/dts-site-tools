@@ -46,9 +46,9 @@ the other site's `SITE_DIR`. `bin/check` always checks this repository; `bin/dep
   against WordPress.org's checksums, DTS's own (`dts/<slug>`, template plan T25) by their release
   commit in the lock and their header's version, which must be the pin's, and as shared code
   (T26): naming nothing in the site's `namesSharedCodeMustNotUse`, with `Update URI: false`: Contact Form 7
-  with the real booking form from `config/booking-form.txt` and `config/booking-form-mail.json`,
-  and its messages after sending ("sent" and "sending failed") from
-  `config/booking-form-messages.json` (merged into Contact Form 7's own messages; staging and live
+  with the real contact form, titled "Contact form", from `config/contact-form.txt` and
+  `config/contact-form-mail.json`, and its messages after sending ("sent" and "sending failed")
+  from `config/contact-form-messages.json` (merged into Contact Form 7's own messages; staging and live
   get the same texts typed in by hand, in the form's Messages tab; the shared form tests need two
   required fields labeled "Your name" and "Your email", a "Send" button, every other field
   optional, and a mail body naming the name and the address, template plan T32),
@@ -77,11 +77,11 @@ the other site's `SITE_DIR`. `bin/check` always checks this repository; `bin/dep
   are shown, each with its origin), the `.env` safety stop, every stylesheet of the theme and the Song List labelled
   by a fingerprint of its contents, embedded videos' titles read as written, the theme's patterns matching the structure its CSS expects, the editor offering only the theme's colors and sizes (`dev-editor-presets.sh`, handbook 12, 6.11)), then the browser tests in `tests/e2e/specs/dev/` in the
   official Playwright container (`--network host`, seeing only `tests/e2e/` and, read-only,
-  `config/booking-form-messages.json`, `site.json`, whose test pages the specs that check every
+  `config/contact-form-messages.json`, `site.json`, whose test pages the specs that check every
   page read, and `tests/dev-content/`, where each component's tests find the pages that use it,
   the example page and every site page with the component's class, template plan T10): child theme active,
   security headers sent, no CSP violation, no axe accessibility error at WCAG 2.2 AA, the Song
-  List's page and admin form, the booking form's mail (no visitor's name in the subject), its
+  List's page and admin form, the contact form's mail (no visitor's name in the subject), its
   message when sending fails (Mailpit made to refuse mail, in a serial group) and refusals, and its files loading only
   where it appears; the stylesheets loading only with what they style (the theme's components,
   the form's, the song table's from its plugin, plan D29), the bands' texture, the call-to-action panel's green and its button standing out from it, the lead text larger than body text, the hero's text and picture centred on each other with the picture's softened bottom, the features panel's buttons lined up, and the headings' even

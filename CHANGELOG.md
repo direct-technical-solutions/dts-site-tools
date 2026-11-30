@@ -8,7 +8,28 @@ change how a site calls the tools.
 
 ## [Unreleased]
 
+### Added
+
+- `bin/dev-site` and `bin/test` refuse to start while `config/` still holds a form file under its old name
+  (`booking-form.txt`, `booking-form-mail.json`, `booking-form-messages.json`), naming the new
+  one. Without it, a missed rename would leave the dev site without its form and nothing would
+  say why. It will be removed in a later release, once the first site's own rename is merged.
+
 ### Changed
+
+- **Breaking, for sites:** the booking form is now the contact form, the name every site's form
+  fits. Each site renames, in the same change that raises the tools to this release:
+  - `config/booking-form.txt`, `config/booking-form-mail.json` and
+    `config/booking-form-messages.json` to `config/contact-form.txt`,
+    `config/contact-form-mail.json` and `config/contact-form-messages.json`;
+  - the form's title in the shortcode on its test page (`tests/dev-content/`), to
+    `[contact-form-7 title="Contact form"]`: the dev site now creates the form as "Contact form".
+
+  With them, `tests/e2e/specs/dev/generic/booking-form.spec.ts` is now `contact-form.spec.ts`,
+  the scenario check `dev-booking-form-settings.sh` is now `dev-contact-form-settings.sh`, and
+  `site_packages_booking_form_problem` (`tools/site-packages.sh`) is now
+  `site_packages_contact_form_problem`, for a site's own checks that call it. Staging's and live's
+  forms are typed in by hand and are not affected.
 
 - `bin/check`'s component check (`tools/theme-components.sh`) finds the stylesheets a theme names
   one by one in `functions.php` and every PHP file under `includes/` (until now only

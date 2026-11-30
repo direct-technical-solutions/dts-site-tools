@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { WCAG_TAGS } from '../helpers/accessibility';
 import { sitePagesSplitBy } from '../helpers/test-pages';
 
-// Protects the booking form (plan step 5e): a visitor's request reaches the site owner's inbox
+// Protects the contact form (plan step 5e): a visitor's request reaches the site owner's inbox
 // (Mailpit here) with the visitor as the reply address and without the visitor's name in the
 // subject; when sending fails, the visitor sees the site's own message; invalid input and failed
 // spam checks send nothing; and its files and Cloudflare's script load only on the page with the form. The site's
@@ -19,9 +19,9 @@ import { sitePagesSplitBy } from '../helpers/test-pages';
 const FORM_SHORTCODE = '[contact-form-7 ';
 const { containing: PAGES_WITH_FORM, notContaining: PAGES_WITHOUT_FORM } = sitePagesSplitBy(FORM_SHORTCODE);
 if (PAGES_WITH_FORM.length === 0 || PAGES_WITHOUT_FORM.length === 0) {
-	throw new Error(`the booking form's tests need a test page with ${FORM_SHORTCODE}…] and one without it`);
+	throw new Error(`the contact form's tests need a test page with ${FORM_SHORTCODE}…] and one without it`);
 }
-const [BOOK_PATH = '', PAGE_WITHOUT_FORM = ''] = [PAGES_WITH_FORM[0], PAGES_WITHOUT_FORM[0]];
+const [FORM_PATH = '', PAGE_WITHOUT_FORM = ''] = [PAGES_WITH_FORM[0], PAGES_WITHOUT_FORM[0]];
 const TURNSTILE_SCRIPT = /challenges\.cloudflare\.com\/turnstile/;
 const FORM_PLUGIN_FILES = /\/plugins\/contact-form-7\//;
 const PASSING_TOKEN = 'dev-pass';
@@ -63,7 +63,7 @@ function visitorEmail(marker: string): string {
 }
 
 async function fillForm(page: Page, marker: string): Promise<void> {
-	await page.goto(BOOK_PATH, { waitUntil: 'networkidle' });
+	await page.goto(FORM_PATH, { waitUntil: 'networkidle' });
 	await page.getByLabel('Your name').fill(`Visitor ${marker}`);
 	await page.getByLabel('Your email').fill(visitorEmail(marker));
 }
@@ -89,11 +89,11 @@ async function setMailpitRefusal(request: APIRequestContext, isRefusing: boolean
 	expect(response.ok(), 'Mailpit takes the setting').toBe(true);
 }
 
-// The messages the build sets on the form (config/booking-form-messages.json, mounted by bin/test).
+// The messages the build sets on the form (config/contact-form-messages.json, mounted by bin/test).
 function configuredMessage(name: string): string {
-	const messagesFile = process.env.BOOKING_FORM_MESSAGES;
+	const messagesFile = process.env.CONTACT_FORM_MESSAGES;
 	if (!messagesFile) {
-		throw new Error('BOOKING_FORM_MESSAGES is not set; run the tests through bin/test.');
+		throw new Error('CONTACT_FORM_MESSAGES is not set; run the tests through bin/test.');
 	}
 	const messages = JSON.parse(readFileSync(messagesFile, 'utf8')) as Record<string, string>;
 	const message = messages[name];
@@ -182,7 +182,7 @@ for (const [description, token] of [
 
 // A bot skips the browser's checks and posts straight to the site, so the server must refuse too.
 test('the server refuses invalid input sent past the browser, and sends nothing', async ({ page, request }) => {
-	await page.goto(BOOK_PATH);
+	await page.goto(FORM_PATH);
 	const formId = await page.locator('input[name="_wpcf7"]').getAttribute('value');
 	const marker = uniqueMarker();
 	const response = await request.post(`/wp-json/contact-form-7/v1/contact-forms/${formId}/feedback`, {
@@ -209,7 +209,7 @@ test('the form\'s files and Cloudflare\'s script load only on the page with the 
 	await page.goto(PAGE_WITHOUT_FORM, { waitUntil: 'networkidle' });
 	expect(requested.filter((url) => FORM_PLUGIN_FILES.test(url) || TURNSTILE_SCRIPT.test(url)), 'without a form').toEqual([]);
 
-	await page.goto(BOOK_PATH, { waitUntil: 'networkidle' });
+	await page.goto(FORM_PATH, { waitUntil: 'networkidle' });
 	expect(requested.filter((url) => FORM_PLUGIN_FILES.test(url)).length, "the form's files").toBeGreaterThan(0);
 	expect(requested.filter((url) => TURNSTILE_SCRIPT.test(url)).length, "Cloudflare's script").toBeGreaterThan(0);
 });

@@ -37,7 +37,7 @@ function devsite_send_mail_to_mailpit( PHPMailer\PHPMailer\PHPMailer $mailer ): 
 add_action( 'phpmailer_init', 'devsite_send_mail_to_mailpit' );
 
 /**
- * Gives dev site mail a valid sender: the booking form builds one from the site's domain, and
+ * Gives dev site mail a valid sender: the contact form builds one from the site's domain, and
  * "localhost" has no dot, so the mailer would refuse it. Real sites have a real domain.
  *
  * @return string The sender's address.
