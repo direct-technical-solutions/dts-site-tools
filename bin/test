@@ -73,17 +73,6 @@ refuse_another_running_site() {
   exit 1
 }
 
-# A form file under its name from before tools 0.8.0 stops the run before the browser tests mount
-# config/contact-form-messages.json: Docker would create a missing one as an empty folder, in the
-# way of the rename.
-refuse_old_form_files() {
-  local problems
-  problems="$(site_packages_old_form_files_problem "$PROJECT_DIR/config")"
-  [[ -z "$problems" ]] && return 0
-  log "$(paste -sd ';' <<<"$problems")"
-  exit 1
-}
-
 # Names every folder left out, and a site without browser specs of its own, so no test is skipped
 # silently.
 log_left_out_folders() {
@@ -188,7 +177,6 @@ run_all_tests() {
 main() {
   load_site_volume_names || exit 1
   load_settings
-  refuse_old_form_files
   refuse_another_running_site
   # Written again for the site the guard just found running: bin/check and bin/screenshots write
   # it for this repository's site, and the scenario checks reach the dev site through it.

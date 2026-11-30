@@ -99,7 +99,6 @@ load_site_settings() {
   refuse_if_any "$(site_packages_local_plugin_clashes "$SITE_PACKAGES_LOCK" "${LOCAL_PLUGINS[@]}")"
   refuse_if_any "$(site_settings_missing_test_pages "$SITE_SETTINGS_FILE" "$SITE_DEV_CONTENT_DIR")"
   refuse_if_any "$(test_pages_taking_example_addresses)"
-  refuse_if_any "$(site_packages_old_form_files_problem "$PROJECT_DIR/config")"
   refuse_if_any "$(site_packages_contact_form_problem "$CONTACT_FORM_FILE" "$SITE_PACKAGES_LOCK")"
 }
 
