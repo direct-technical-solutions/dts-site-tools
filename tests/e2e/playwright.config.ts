@@ -1,13 +1,13 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// Browser tests against the dev site (plan step 4c). bin/test passes its address from .env; the
+// Browser tests against the dev site. bin/test passes its address from .env; the
 // version of @playwright/test must equal the container image's (bin/check).
 const baseURL = process.env.DEV_BASE_URL;
 if (!baseURL) {
 	throw new Error('DEV_BASE_URL is not set; run the tests through bin/test.');
 }
 
-// The test folders of plugins the dev site does not install (template plan 1.6c, T25): bin/test names them in
+// The test folders of plugins the dev site does not install: bin/test names them in
 // TESTS_LEFT_OUT, comma-separated and relative to specs/dev/ (such as "site,plugins/song-list"),
 // and logs each, so none is skipped silently. Only letters, digits, dashes and slashes are
 // accepted, so a folder name never becomes a wider pattern.
@@ -35,8 +35,8 @@ export default defineConfig({
 		trace: 'retain-on-failure',
 	},
 	projects: [
-		// Logs in as the dev admin and the dev Editor once each and saves the logins (plan step
-		// 8d), so the specs that use the admin never log in at the same moment, which made
+		// Logs in as the dev admin and the dev Editor once each and saves the logins, so the specs that
+		// use the admin never log in at the same moment, which made
 		// WordPress lose a session.
 		{ name: 'logins', testMatch: /(admin|editor)\.setup\.ts$/ },
 		// Every spec; only those that ask for a saved login (test.use storageState) are logged in,

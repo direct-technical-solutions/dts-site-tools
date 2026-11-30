@@ -1,10 +1,10 @@
-// The CSS rules every theme and plugin in this repository is checked against (plan D29).
+// The CSS rules every theme and plugin in this repository is checked against.
 //
 // Stylelint's standard configuration catches mistakes a browser would silently ignore (unknown
 // properties, invalid values, duplicate or shadowed rules). The rules below add the WordPress
 // CSS Coding Standards' formatting and this project's own conventions. WordPress's own
 // configuration (@wordpress/stylelint-config) was not used: since mid-2026 it pulls in
-// WordPress's editor packages, React included, about 180 packages for a linter (plan D29).
+// WordPress's editor packages, React included, about 180 packages for a linter.
 
 /** @type {import('stylelint').Config} */
 export default {

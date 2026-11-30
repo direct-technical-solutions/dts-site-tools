@@ -1,5 +1,5 @@
 # Dependabot proposes updates of the tools' own pinned packages and actions as pull requests.
-# It never merges: each pull request runs the `check` workflow and waits for review (template T9).
+# It never merges: each pull request runs the `check` workflow and waits for review.
 # Not covered, updated by hand: the container images in tools/versions.sh and compose.dev.yaml, and
 # Playwright, whose package must match its image (bin/tools-update; the self-check, tests/tools/check-tools.sh, compares them).
 version: 2

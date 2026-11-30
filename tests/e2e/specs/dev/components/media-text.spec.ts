@@ -1,11 +1,11 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { EXAMPLE_PATHS, pagesUsing } from '../helpers/test-pages';
 
-// Protects Media & Text, WordPress's picture-beside-text block (media-text.css, plan 9t-3): its
+// Protects Media & Text, WordPress's picture-beside-text block (media-text.css): its
 // text lines up with the page title on its outer side, on a computer and a phone, instead of
 // WordPress's 8% padding pushing it in; and on a phone, with the picture on the right, the text
 // comes first, in its reading order, with a gap before the picture. Checked on every block of
-// every page that has one (template plan T10), told apart by WordPress's own class for a picture
+// every page that has one, told apart by WordPress's own class for a picture
 // on the right; the example page has both kinds, and must.
 const PAGES_WITH_MEDIA_TEXT = pagesUsing('wp-block-media-text');
 const PICTURE_ON_THE_RIGHT = '.wp-block-media-text.has-media-on-the-right';

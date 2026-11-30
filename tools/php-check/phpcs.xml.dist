@@ -2,7 +2,7 @@
 <ruleset name="dev-site"
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:noNamespaceSchemaLocation="../../vendor/squizlabs/php_codesniffer/phpcs.xsd">
-	<description>The tools' own PHP, the dev site's must-use plugins, follows the WordPress Coding Standards (template plan T20).</description>
+	<description>The tools' own PHP, the dev site's must-use plugins, follows the WordPress Coding Standards.</description>
 
 	<!-- Run by the tools' self-check (tests/tools/check-tools.sh) from the tools' folder, never by a
 	     site's bin/check: the plugins belong to the tools and carry the tools' prefix, not a site's. -->

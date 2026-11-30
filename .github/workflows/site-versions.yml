@@ -1,7 +1,7 @@
 # A site's weekly versions check, called by the site's own versions.yml (written by bin/tools-pin
-# from tools/site-workflows/versions.yml; template plan T17, T18): compares the dev site's pinned
-# parent theme with WordPress.org and watches Dependabot's plugin updates (bin/versions-check,
-# plan 8j, template plan T9), opening an issue for what needs the user. It changes no code.
+# from tools/site-workflows/versions.yml): compares the dev site's pinned
+# parent theme with WordPress.org and watches Dependabot's plugin updates (bin/versions-check),
+# opening an issue for what needs the user. It changes no code.
 # The tools are installed first, as in site-check.yml, for the same reasons.
 name: site-versions
 

@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { loadsStylesheet } from '../../helpers/stylesheets';
 import { TEST_PATHS } from '../../helpers/test-pages';
 
-// Protects how the Song List plugin's table styles load (plan D29): the plugin brings them itself,
+// Protects how the Song List plugin's table styles load: the plugin brings them itself,
 // only where the song list appears, and they still match its own markup.
 const SONG_LIST_PATH = '/songlist/';
 const SONG_TABLE_STYLES = 'songlist-song-list';

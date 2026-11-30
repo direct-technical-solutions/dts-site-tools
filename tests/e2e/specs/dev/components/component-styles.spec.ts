@@ -2,10 +2,10 @@ import { expect, test, type Page } from '@playwright/test';
 import { loadsStylesheet } from '../helpers/stylesheets';
 import { TEST_PATHS, pagesUsing } from '../helpers/test-pages';
 
-// Protects how the theme's stylesheets load (plan D29): the component styles come with the blocks
+// Protects how the theme's stylesheets load: the component styles come with the blocks
 // they style, the form's only to pages with a form. The Song List's table styles are checked with
 // the plugin (plugins/song-list/song-list-styles.spec.ts). Each look is checked on every page
-// with its component (template plan T10); the call to action's on every page whose template adds
+// with its component; the call to action's on every page whose template adds
 // it, which no page file shows.
 const EVERY_PAGE_STYLES = ['dtstheme-site-header', 'dtstheme-site-footer'];
 const FORM_STYLES = 'dtstheme-form';
@@ -89,7 +89,7 @@ for (const path of PAGES_WITH_A_HERO) {
 
 // The call-to-action panel carries the grain and is the colour its theme.json token names
 // (custom.callToAction.background), as the browser resolves the token, set apart from the page behind
-// it; whatever colour a site chooses (template plan 1.6a). A token that fails to resolve leaves
+// it; whatever colour a site chooses. A token that fails to resolve leaves
 // the panel transparent, which never equals a resolved colour; a missing token leaves the probe
 // transparent too, so it must hold a colour first.
 test("the call-to-action panel is textured, in its token's colour, set apart from the page, on every page with one", async ({ page }) => {

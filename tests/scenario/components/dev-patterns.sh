@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Scenario (dev site): the theme's patterns that the editor offers are registered, and each one's
-# blocks are the structure the theme's CSS expects (plan D29). A pattern is copied into a page when
+# blocks are the structure the theme's CSS expects. A pattern is copied into a page when
 # inserted, so a pattern that drifted from the CSS would put unstyled blocks on every page built
 # from it after the drift.
 #

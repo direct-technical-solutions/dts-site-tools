@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Builds or rebuilds the dev site (plan step 4b): a fresh WordPress with the site's own theme
+# Builds or rebuilds the dev site: a fresh WordPress with the site's own theme
 # (mounted read-only), the parent theme at its pinned version and fingerprint, the site's
 # plugins, and scripted test content; no real data. The site's facts (its theme, plugins, title
-# and test pages) come from site.json (template plan T7); its own extra steps, if any, from
+# and test pages) come from site.json; its own extra steps, if any, from
 # tests/dev-setup.sh. Each run starts from an empty database, so the site is the same every
-# time. Runs alone: no backup needed, so CI can build it too (step 4d). Builds this repository's
-# site, or the site whose folder SITE_DIR names (SITE_DIR=starter bin/dev-site, template plan
-# 1.6c), with its own database.
+# time. Runs alone: no backup needed, so CI can build it too. Builds this repository's
+# site, or the site whose folder SITE_DIR names (SITE_DIR=starter bin/dev-site), with its own
+# database.
 set -Eeuo pipefail
 
 TOOLS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -59,7 +59,7 @@ source "$TOOLS_DIR/tools/site-settings.sh"
 # site-packages/: the downloaded plugins, pinned with Composer.
 # shellcheck source=tools/site-packages.sh
 source "$TOOLS_DIR/tools/site-packages.sh"
-# Which site's dev site holds the port: one runs at a time (template plan 1.6c-2).
+# Which site's dev site holds the port: one runs at a time.
 # shellcheck source=tools/dev-site-guard.sh
 source "$TOOLS_DIR/tools/dev-site-guard.sh"
 
@@ -200,7 +200,7 @@ configure_site() {
   wp_cli option update blog_public 0
   # Avatars off, as on staging and live: the site has no comments, and WordPress would otherwise
   # show logged-in users' pictures from Gravatar, which the policy refuses and which sends a code
-  # derived from their email address to an outside service (plan step 8e).
+  # derived from their email address to an outside service.
   wp_cli option update show_avatars 0
   # The WordPress image already writes the standard .htaccess rules this structure needs.
   wp_cli rewrite structure '/%postname%/'
@@ -210,7 +210,7 @@ configure_site() {
 # and composer.lock read-only, so a build never changes the pinned versions; the installed
 # plugins and Composer's own files writable. COMPOSER_AUTH is passed on only when set (on GitHub,
 # the run's read-only token): DTS's plugins download from GitHub's API, which allows 60 requests
-# an hour without one (template plan T25). Docker passes an unset variable as nothing.
+# an hour without one. Docker passes an unset variable as nothing.
 in_site_packages() {
   docker run --rm -w /app \
     -v "$SITE_PACKAGES_DIR:/app" \
@@ -223,8 +223,8 @@ in_site_packages() {
 
 # The downloaded plugins at the versions site-packages/composer.lock pins, each copied into the
 # dev site and activated, and each proven before the build goes on: a WordPress.org plugin
-# against WordPress.org's checksums, since the lock file holds no fingerprint for it (template
-# plan T8); a DTS plugin by its release commit, checked in the lock before the build
+# against WordPress.org's checksums, since the lock file holds no fingerprint for it; a DTS plugin
+# by its release commit, checked in the lock before the build
 # (site_packages_dts_download_problems), by its header's version, which must be the pin's, and by
 # the rules for shared code (site_packages_dts_shared_code_problems).
 install_site_packages() {
@@ -293,12 +293,12 @@ set_contact_form_messages() {
     \$form->save();" <"$PROJECT_DIR/config/contact-form-messages.json"
 }
 
-# Yoast SEO as live runs it (D25), with the settings every site of the user's has, saved through
+# Yoast SEO as live runs it, with the settings every site of the user's has, saved through
 # Yoast's own code so its checks apply: author archives off, since WordPress otherwise forwards
 # /?author=1 to an address holding the login name (checklist 4.5); usage tracking off, stored
 # rather than left to Yoast's default, so a later default cannot switch it on (AI_SECURITY.md,
-# section 5); the AI generator off, so no page text can go to Yoast's AI service (the user,
-# plan step 8g). Staging and live get the same three settings in Yoast's admin screens.
+# section 5); the AI generator off, so no page text can go to Yoast's AI service (the user).
+# Staging and live get the same three settings in Yoast's admin screens.
 # As a PHP array, shared by the step that saves the settings and the one that checks them.
 readonly YOAST_SETTINGS_PHP='array( "disable-author" => true, "tracking" => false, "enable_ai_generator" => false )'
 
@@ -306,7 +306,7 @@ configure_seo_plugin() {
   site_has_plugin "$SEO_PLUGIN" || return 0
   log "Setting up $SEO_PLUGIN: author archives, usage tracking and the AI generator off"
   # A name Yoast does not know stops the build: Yoast ignores unknown names, so a setting renamed
-  # in a new version would otherwise stop applying without a sign (plan step 8g).
+  # in a new version would otherwise stop applying without a sign.
   wp_cli eval "\$known = WPSEO_Options::get_all();
     foreach ( $YOAST_SETTINGS_PHP as \$setting => \$wanted ) {
       if ( ! array_key_exists( \$setting, \$known ) ) { WP_CLI::error( \"Yoast has no setting \$setting\" ); }
@@ -320,8 +320,8 @@ configure_seo_plugin() {
 }
 
 # Yoast writes its Organization into the page data only for a company with a name and a logo
-# (its Meta_Tags_Context::generate_site_represents, 28.8), and the child theme extends that piece
-# (plan 8h). The real name and logo are content, set by hand on staging and live
+# (its Meta_Tags_Context::generate_site_represents, 28.8), and the child theme extends that piece.
+# The real name and logo are content, set by hand on staging and live
 # (docs/ENVIRONMENTS.md); the dev site gets a neutral name and a picture WordPress itself ships,
 # imported into the media library, so the extension has something to extend whatever the site's
 # theme holds (the tests check only that a logo is there).
@@ -410,7 +410,7 @@ create_navigation_menu() {
     --post_content="$links" --porcelain >/dev/null
 }
 
-# A fresh debug log, so the browser tests (4c) see only what this build's pages cause.
+# A fresh debug log, so the browser tests see only what this build's pages cause.
 clear_debug_log() {
   compose exec -T wordpress rm -f /var/www/html/wp-content/debug.log
 }

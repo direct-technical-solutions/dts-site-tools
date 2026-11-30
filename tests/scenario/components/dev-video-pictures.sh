@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Scenario (dev site): the click-to-load videos' server side (includes/video-facade.php, plan 9v).
+# Scenario (dev site): the click-to-load videos' server side (includes/video-facade.php).
 # Saving a page with a YouTube video fetches its picture once into the uploads folder, a real JPEG;
 # a video YouTube has no picture for gets none, and shows the play button on a dark box instead;
 # other frames and malformed video addresses are left as they are. YouTube's image server is the

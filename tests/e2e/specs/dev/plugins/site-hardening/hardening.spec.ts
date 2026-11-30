@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { ADMIN_STORAGE_STATE } from '../../helpers/admin-session';
 
-// Protects what the Site Hardening plugin does in the admin (plan step 8a, D26): Application
+// Protects what the Site Hardening plugin does in the admin: Application
 // Passwords are off, so no program can log in to the REST API around two-factor login
 // (docs/SITE_CHECKLIST.md 4.7). The headers are checked on every page in generic/theme.spec.ts;
 // XML-RPC, the X-Pingback header, the version comments and the PHP version header in

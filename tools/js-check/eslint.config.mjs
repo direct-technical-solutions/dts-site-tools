@@ -1,5 +1,5 @@
-// The rules the theme's browser scripts are checked against (template plan 1.7;
-// ~/.claude/TYPESCRIPT_STANDARDS.md, constraint 13: typescript-eslint's strict-type-checked and
+// The rules the theme's browser scripts are checked against (~/.claude/TYPESCRIPT_STANDARDS.md,
+// constraint 13: typescript-eslint's strict-type-checked and
 // stylistic-type-checked configurations, zero findings). The scripts are plain JavaScript whose
 // JSDoc comments carry the types, so the type-aware rules read them through tsconfig.json.
 //

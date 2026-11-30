@@ -2,11 +2,11 @@ import { expect, test, type Page } from '@playwright/test';
 import { EXAMPLE_PATHS, TEST_PATHS, pagesUsing } from '../helpers/test-pages';
 import { themeLength } from './theme-values';
 
-// Protects the page's one frame (plan D29, the user): the header's and footer's content, the
+// Protects the page's one frame (the user): the header's and footer's content, the
 // panels and the carousel share the same left and right edges on every page, on a computer and
 // on a phone; on a wide screen the panels stop at the frame (the theme's wide width) instead of
 // reaching the screen's edges; and two panels in a row keep a section's spacing between them.
-// Checked on every page (template plan T10): the edges wherever the parts appear, the panels on
+// Checked on every page: the edges wherever the parts appear, the panels on
 // every page with one, and two panels in a row wherever a page has them, required on the example
 // page, which is built to show them.
 const HEADER_ROW = '.site-header > .wp-block-group';

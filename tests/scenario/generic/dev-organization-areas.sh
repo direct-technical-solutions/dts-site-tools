@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Scenario (dev site): the theme's organization data names the towns a site serves, each as a
 # schema.org City, and a site that lists none (a new site, the starter) gets its organization back
-# unchanged, never an empty areaServed (template plan 1.6b). Run through WordPress with the theme
+# unchanged, never an empty areaServed. Run through WordPress with the theme
 # loaded, on stand-in towns, so it holds for any site's list; the site's own towns are checked on
 # its pages by the site's tests.
 set -Eeuo pipefail

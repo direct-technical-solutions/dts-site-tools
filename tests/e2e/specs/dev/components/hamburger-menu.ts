@@ -1,6 +1,6 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 
-// The hamburger menu on a phone (plan 9t), shared by header.spec.ts and
+// The hamburger menu on a phone, shared by header.spec.ts and
 // hamburger-menu-webkit.spec.ts: where its parts are, and how a test opens it.
 const HEADER = 'header.wp-block-template-part';
 export const PHONE = { width: 390, height: 800 };
@@ -37,7 +37,7 @@ export async function unreachableLinks(panel: Locator): Promise<string[]> {
 // Taps plain page content beside the open panel, as a visitor's thumb would, and expects the menu
 // closed. The spot must be neither a link, a button nor a field: a tap there moves the focus, and
 // WordPress closes the menu on its own, so the test would pass without the theme's script (it did,
-// and Safari on live kept the menu open beside plain text, plan 9t-5).
+// and Safari on live kept the menu open beside plain text).
 export async function expectTapOnPlainPageClosesMenu(page: Page): Promise<void> {
 	const panel = await openPhoneMenu(page);
 	const box = await panel.boundingBox();

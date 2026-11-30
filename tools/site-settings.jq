@@ -1,4 +1,4 @@
-# The rules for site.json (template plan T7): every field the tools read, its type, whether it is
+# The rules for site.json: every field the tools read, its type, whether it is
 # required, for text that becomes part of other names the characters it may use, and for a
 # choice its allowed values. The one definition of
 # the fields: the check of site.json and the check of its explanation (tools/site-settings.md)
@@ -46,7 +46,7 @@ def site_settings_rules: {
       }
     },
     namesSharedCodeMustNotUse: { type: "array", required: true, items: { type: "string" } },
-    # Where bin/deploy copies the site to (template plan T11). Left out by a site not deployed yet.
+    # Where bin/deploy copies the site to. Left out by a site not deployed yet.
     deploy: {
       type: "object", required: false,
       fields: {

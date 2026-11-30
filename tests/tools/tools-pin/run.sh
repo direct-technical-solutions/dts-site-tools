@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests the workflows' pin (tools/tools-pin.sh and bin/tools-pin, template plan T18, T22), run by
+# Tests the workflows' pin (tools/tools-pin.sh and bin/tools-pin), run by
 # the tools' self-check every time, on stand-in lock files and a stand-in site, with the tools apart
 # from it as a site installs them. The release is read from the lock file (from require-dev or
 # require), and a lock file without the tools, with a short commit or that is not JSON is refused,
@@ -146,7 +146,7 @@ plugin_caller_examples() {
   return 1
 }
 
-# A DTS plugin's repository (composer.json of type wordpress-plugin, template plan T26) gets the
+# A DTS plugin's repository (composer.json of type wordpress-plugin) gets the
 # plugin's caller only; a site's composer.json, of any other type or none, the site's callers.
 plugin_examples() {
   local plugin="$WORK/plugin" failed=0

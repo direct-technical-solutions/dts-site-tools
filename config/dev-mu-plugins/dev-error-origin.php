@@ -1,7 +1,7 @@
 <?php
 /**
  * Dev site only, never deployed: writes each PHP notice, warning and deprecation into the debug
- * log with its origin, the first file under wp-content/ on the call path (template plan 1.5b).
+ * log with its origin, the first file under wp-content/ on the call path.
  *
  * The log line PHP writes names the file where the message arose, which is often WordPress's own
  * even when a plugin or the theme caused it (a null passed to a WordPress function, a function

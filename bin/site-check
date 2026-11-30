@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The page check (template plan 1.4b; handbook chapter 2, a deploy's step 7): every published page
+# The page check (handbook chapter 2, a deploy's step 7): every published page
 # of the site at the given address answers "200 OK" directly, shows the site's child theme active
 # (WordPress marks it on <body> as wp-child-theme-<theme>, the theme named in site.json) and is
 # complete, ending with </html>: a PHP crash after the page has started still answers 200, with

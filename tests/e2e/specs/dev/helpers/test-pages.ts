@@ -3,13 +3,13 @@ import path from 'node:path';
 import { SITE_SETTINGS, type TestPage } from './site-settings';
 
 // The paths of every page bin/dev-site creates, shared by the specs that check every page, and
-// the pages that use a given component, for the component tests (template plan T10).
+// the pages that use a given component, for the component tests.
 //
-// The site's test pages: read from site.json's testPages (mounted by bin/test, template plan
-// 1.2g), the front page as "/" and every other page at its address. Not read from the site's
+// The site's test pages: read from site.json's testPages (mounted by bin/test), the front page as
+// "/" and every other page at its address. Not read from the site's
 // menu: a page missing from the menu must still fail.
 //
-// Then the components' example pages (template plan T10), one per file in components/pages/,
+// Then the components' example pages, one per file in components/pages/,
 // at the file's name, as bin/dev-site creates them; so the checks of every page (headers, policy,
 // accessibility, links) also see each component on neutral content. The scripts name this folder
 // in tools/site-settings.sh (COMPONENT_EXAMPLES_DIR), which the test container cannot read; a

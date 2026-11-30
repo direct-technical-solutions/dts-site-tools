@@ -1,7 +1,7 @@
 {
   "name": "dts-site-tools-e2e",
   "private": true,
-  "description": "Browser tests against the dev site (plan step 4c). Run by bin/test inside the Playwright container; never deployed.",
+  "description": "Browser tests against the dev site. Run by bin/test inside the Playwright container; never deployed.",
   "scripts": {
     "test": "playwright test",
     "typecheck": "tsc -p tsconfig.json"

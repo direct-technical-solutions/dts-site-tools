@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// The before/after screenshots of bin/screenshots (plan D29), apart from the tests: bin/test never
+// The before/after screenshots of bin/screenshots, apart from the tests: bin/test never
 // runs them. Playwright's own comparison checks each page against the baseline pixel by pixel; the
 // baseline, the newest screenshots and the marked differences live in SCREENSHOTS_DIR.
 const baseURL = process.env.DEV_BASE_URL;

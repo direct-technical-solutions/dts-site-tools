@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests the theme's component checks (tools/theme-components.sh, template plan T30) on known
+# Tests the theme's component checks (tools/theme-components.sh) on known
 # examples, run by the tools' self-check every time: a theme whose named stylesheets, files and
 # examples agree passes, and each broken one is refused, naming what is wrong. The examples are
 # written fresh into a temporary folder, so nothing depends on any site's theme. Needs bash,

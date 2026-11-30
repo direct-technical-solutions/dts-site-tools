@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Scenario (dev site): every stylesheet of the theme's components and of the Song List block is
-# labelled with a fingerprint of its own contents (plan D29), so a changed stylesheet gets a new
+# labelled with a fingerprint of its own contents, so a changed stylesheet gets a new
 # address. A fixed version once labelled them all; the Site Editor, which loads them by address,
 # showed an old look from the browser's copy until it was bypassed.
 #
@@ -32,9 +32,9 @@ foreach ( wp_styles()->registered as $handle => $style ) {
 readonly MINIMUM_STYLESHEETS=10
 
 # Maps a path inside the WordPress container to the host's copy of the same file: the theme in
-# the site's themes folder (this repository's, or the site SITE_DIR names, template plan 1.6c),
+# the site's themes folder (this repository's, or the site SITE_DIR names),
 # a plugin in plugins/ when it is one of the site's own, otherwise in the downloaded plugins the
-# dev site was given (site-packages/, since DTS's plugins are downloaded too, template plan T25).
+# dev site was given (site-packages/, since DTS's plugins are downloaded too).
 repository_copy() {
   local container_path="$1"
   case "$container_path" in

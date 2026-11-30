@@ -4,18 +4,18 @@ import { readFileSync } from 'node:fs';
 import { WCAG_TAGS } from '../helpers/accessibility';
 import { sitePagesSplitBy } from '../helpers/test-pages';
 
-// Protects the contact form (plan step 5e): a visitor's request reaches the site owner's inbox
+// Protects the contact form: a visitor's request reaches the site owner's inbox
 // (Mailpit here) with the visitor as the reply address and without the visitor's name in the
 // subject; when sending fails, the visitor sees the site's own message; invalid input and failed
 // spam checks send nothing; and its files and Cloudflare's script load only on the page with the form. The site's
 // own configuration runs for real; only Cloudflare is simulated (config/dev-mu-plugins/). The
 // real Turnstile is proven on staging.
-// What the tests need of a site's form (template plan T32): two required fields labeled "Your
+// What the tests need of a site's form: two required fields labeled "Your
 // name" and "Your email" and a "Send" button. Any other field is the site's own and stays empty,
 // so it must be optional. The unique word goes in the name and the address, which the mail's
 // body must both name.
 // The form's page and a page without it, found by the form's shortcode in the site's test pages
-// (any site's, template plan 1.6a), so no page is named here; either one missing fails at once.
+// (any site's), so no page is named here; either one missing fails at once.
 const FORM_SHORTCODE = '[contact-form-7 ';
 const { containing: PAGES_WITH_FORM, notContaining: PAGES_WITHOUT_FORM } = sitePagesSplitBy(FORM_SHORTCODE);
 if (PAGES_WITH_FORM.length === 0 || PAGES_WITHOUT_FORM.length === 0) {
@@ -81,7 +81,7 @@ async function mailText(request: APIRequestContext, mailId: string): Promise<str
 }
 
 // Makes Mailpit refuse every recipient, as a mail service does when it will not take the site's
-// mail; the site then sees the failure, as with Brevo (plan step 8). Needs MP_ENABLE_CHAOS.
+// mail; the site then sees the failure, as with Brevo. Needs MP_ENABLE_CHAOS.
 async function setMailpitRefusal(request: APIRequestContext, isRefusing: boolean): Promise<void> {
 	const response = await request.put(`${process.env.DEV_MAIL_URL}/api/v1/chaos`, {
 		data: { Recipient: { ErrorCode: MAILPIT_REFUSAL_CODE, Probability: isRefusing ? 100 : 0 } },
@@ -130,7 +130,7 @@ test.describe('sending', () => {
 		}
 		expect(mail.To.map((to) => to.Address), 'sent to the site admin').toEqual([process.env.DEV_ADMIN_EMAIL]);
 		expect(mail.ReplyTo.map((replyTo) => replyTo.Address), 'a reply goes to the visitor').toEqual([visitorEmail(marker)]);
-		// The subject reaches the mail service's records and the failure alerts (plan step 8), so
+		// The subject reaches the mail service's records and the failure alerts, so
 		// the visitor's name is only in the body, which only the site owner reads.
 		expect(mail.Subject, 'the subject does not name the visitor').not.toContain(marker);
 		expect(await mailText(request, mail.ID), 'the body names the visitor').toContain(`Visitor ${marker}`);

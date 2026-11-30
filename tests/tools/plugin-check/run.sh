@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests a DTS plugin's file rules (tools/plugin-rules.sh, template plan T25, T26) and
+# Tests a DTS plugin's file rules (tools/plugin-rules.sh) and
 # bin/plugin-check's arguments, run by the tools' self-check every time. A stand-in plugin that
 # keeps every rule (good/) is accepted; copies of it with one fault each are refused, the refusal
 # naming the file or tag at fault (its wording around that is not checked). bin/plugin-check

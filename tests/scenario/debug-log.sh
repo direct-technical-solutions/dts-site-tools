@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The rule for WordPress's debug log on the dev site (template plan 1.5b, agreed with the user on
+# The rule for WordPress's debug log on the dev site (agreed with the user on
 # 2026-11-22), sourced by tests/scenario/lib.sh and tested on sample logs by
 # tests/tools/debug-log/run.sh. Every line is sorted:
 #   - a message whose origin is the site's own code (its theme, its own plugins, DTS's plugins it
@@ -16,8 +16,8 @@ readonly DEBUG_LOG_ORIGIN_LINE='^\[[^]]+\] DEV ORIGIN (Warning|Notice|Deprecated
 
 # The site's own code, as paths under wp-content/, one per line, from the given site.json and the
 # site's downloaded plugins' lock file (site-packages/composer.lock). DTS's plugins count as the
-# site's own (template plan 2.2c): they moved out of the site's plugins/ into their own
-# repositories (T25), and DTS fixes their notices as it did before the move. A site without the
+# site's own: they moved out of the site's plugins/ into their own
+# repositories, and DTS fixes their notices as it did before the move. A site without the
 # lock file downloads none.
 own_code_places() {
   local settings_file="$1" site_packages_lock="$2"

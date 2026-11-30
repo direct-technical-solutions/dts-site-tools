@@ -2,9 +2,9 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import { TEST_PATHS, pagesUsing } from '../helpers/test-pages';
 
 // Protects how buttons respond, which axe does not see because it checks the page at rest
-// (plan D29; docs/SITE_CHECKLIST.md 7.2): keyboard focus always shows a ring that stands out from
+// (docs/SITE_CHECKLIST.md 7.2): keyboard focus always shows a ring that stands out from
 // the band the button sits on, and visitors who ask for less motion get no movement on hover.
-// Checked on every page with buttons in an opening band (template plan T10), and in the call to
+// Checked on every page with buttons in an opening band, and in the call to
 // action on every page whose template adds one.
 const PAGES_WITH_HERO_BUTTONS = pagesUsing('site-hero', 'wp-block-button');
 const HERO = '.site-hero';

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Scenario (dev site): what the Site Hardening plugin refuses or removes outside the admin (plan
-# step 8a, D26): xmlrpc.php is refused (docs/SITE_CHECKLIST.md 4.4), no page points to it with an
+# Scenario (dev site): what the Site Hardening plugin refuses or removes outside the admin:
+# xmlrpc.php is refused (docs/SITE_CHECKLIST.md 4.4), no page points to it with an
 # X-Pingback header, Yoast SEO's version comment is gone, neither the pages nor the feed name
 # WordPress's version, and no response names the PHP version (3.6). Also (handbook 12, 3.1 and 4.10): HSTS only on HTTPS requests, and unfiltered HTML for
 # Administrators only. And WordPress's emoji support is gone from visitor pages, embeds, the feed

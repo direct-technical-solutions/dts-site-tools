@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests the debug log rule (tests/scenario/debug-log.sh, template plan 1.5b) on sample lines, run by
+# Tests the debug log rule (tests/scenario/debug-log.sh) on sample lines, run by
 # the tools' self-check every time: which lines fail and which are only shown. The site is a neutral
 # one (an example theme and plugin), so nothing depends on this site's names. Needs bash and jq.
 set -Euo pipefail
@@ -33,7 +33,7 @@ readonly CASES=(
   "fail ## #0 /var/www/html/wp-settings.php(545): include_once() ## a fatal error's stack trace line"
   "fail ## $STAMP PHP Warning:  Undefined variable \$y in /var/www/html/wp-content/plugins/downloaded-plugin/x.php on line 4 ## a message written without its origin"
   "fail ## $STAMP DEV ORIGIN Error plugins/downloaded-plugin/x.php:4 | Something in /x.php on line 4 ## an origin line of an unknown level"
-  "fail ## $STAMP DEV ORIGIN Notice plugins/example-release/example-release.php:8 | Something in /var/www/html/wp-content/plugins/example-release/example-release.php on line 8 ## DTS's plugin, downloaded (template plan 2.2c)"
+  "fail ## $STAMP DEV ORIGIN Notice plugins/example-release/example-release.php:8 | Something in /var/www/html/wp-content/plugins/example-release/example-release.php on line 8 ## DTS's plugin, downloaded"
   "shown ## $STAMP DEV ORIGIN Warning plugins/contact-form-7/includes/x.php:5 | Something in /var/www/html/wp-content/plugins/contact-form-7/includes/x.php on line 5 ## a WordPress.org plugin from the same lock file"
 )
 

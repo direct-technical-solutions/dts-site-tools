@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Scenario (dev site): the child theme and the project's plugins reach WordPress read-only, and
-# the files stay the user's (plan steps 4b and 5a, the permission check folded in from 3c):
+# the files stay the user's:
 # neither WordPress's user nor the container's root can write into their folders, and on the
 # host every file there belongs to the user and none is writable by others.
 set -Eeuo pipefail
@@ -12,7 +12,7 @@ readonly WP_CONTENT_IN_CONTAINER="/var/www/html/wp-content"
 # Each folder under wp-content/ in the container, and under the repository on the host: the child
 # theme and every plugin in plugins/, found rather than listed, so a new plugin cannot be left out
 # (the Editing Help plugin was, until this check found its folders by itself); none for a site
-# without plugins/, all its plugins downloaded (site_plugin_folders, template plan T28). The
+# without plugins/, all its plugins downloaded (site_plugin_folders). The
 # theme's folder is the one site.json names, read once at the start (a plain assignment, so a
 # failed read stops the check under set -e, which a read inside printf's arguments would not).
 CHILD_THEME="$(site_setting .theme)"
@@ -34,7 +34,7 @@ expect_write_refused() {
 }
 
 # Where a folder under wp-content/ comes from on the host: the theme from the site's themes folder
-# (this repository's, or the site SITE_DIR names, template plan 1.6c), the plugins from plugins/.
+# (this repository's, or the site SITE_DIR names), the plugins from plugins/.
 host_folder() {
   local code_folder="$1"
   case "$code_folder" in

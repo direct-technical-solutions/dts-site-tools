@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Scenario (dev site): the activity log (Simple History, template plan 1.5b, handbook chapter 3's
+# Scenario (dev site): the activity log (Simple History, handbook chapter 3's
 # toolkit) records who changed what: a page's title changed, and a plugin switched off and on.
 # Read back through Simple History's own WP-CLI command, by its stored facts (the logger, the
 # message key, the page's ID, the plugin's slug), never by its wording. Its address is stored
