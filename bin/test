@@ -19,6 +19,8 @@ source "$TOOLS_DIR/tools/site-settings.sh"
 source "$TOOLS_DIR/tools/dev-site-guard.sh"
 # shellcheck source=tools/site-packages.sh
 source "$TOOLS_DIR/tools/site-packages.sh"
+# shellcheck source=tools/left-out-tests.sh
+source "$TOOLS_DIR/tools/left-out-tests.sh"
 
 FAILED_TESTS=()
 # Scenario checks that need this repository's own site, relative to tests/scenario/, each with its
@@ -26,8 +28,9 @@ FAILED_TESTS=()
 readonly THIS_SITE_ONLY_SCENARIOS=(
   "generic/dev-screenshots-previews.sh:bin/screenshots shows this repository's site's real content only"
 )
-# The test folders left out for this site (left_out_test_folders), relative to each test group's
-# top (tests/scenario/ and tests/e2e/specs/dev/); set once in main.
+# The test folders left out for this site, each "<folder><TAB><reason>" (left_out_test_folders,
+# tools/left-out-tests.sh), the folder relative to each test group's top (tests/scenario/ and
+# tests/e2e/specs/dev/); set once in main.
 LEFT_OUT_FOLDERS=()
 
 log() { printf '%s [test] %s\n' "$(date +%H:%M:%S)" "$*" >&2; }
@@ -46,19 +49,13 @@ site_answers() {
   return 1
 }
 
-# The tests of plugins the dev site does not install: each
-# plugins/<slug> test folder, in either test group, whose plugin is neither one of the site's own
-# (site.json's localPlugins) nor downloaded (site-packages/composer.lock, WordPress.org's and
-# DTS's alike, as bin/dev-site installs them). One folder per line. A site's own browser specs
-# need no entry: they come from the site tested (SITE_BROWSER_SPECS_DIR).
-left_out_test_folders() {
-  local plugin_dir plugin_slug installed_plugins
-  installed_plugins="$(site_settings_query '.localPlugins[]'; site_packages_plugin_slugs "$SITE_PACKAGES_LOCK")"
-  for plugin_dir in "$TOOLS_DIR"/tests/scenario/plugins/*/ "$TOOLS_DIR"/tests/e2e/specs/dev/plugins/*/; do
-    [[ -d "$plugin_dir" ]] || continue
-    plugin_slug="$(basename "$plugin_dir")"
-    grep -qxF "$plugin_slug" <<<"$installed_plugins" || printf 'plugins/%s\n' "$plugin_slug"
-  done | sort -u
+# The plugins the dev site installs, one slug per line: the site's own (site.json's localPlugins)
+# and the downloaded ones (site-packages/composer.lock, WordPress.org's and DTS's alike, as
+# bin/dev-site installs them). A site's own browser specs need no left-out entry: they come from
+# the site tested (SITE_BROWSER_SPECS_DIR).
+installed_plugin_slugs() {
+  site_settings_query '.localPlugins[]'
+  site_packages_plugin_slugs "$SITE_PACKAGES_LOCK"
 }
 
 # Stops before any test when the dev site running is another site's: its
@@ -80,7 +77,7 @@ log_left_out_folders() {
   [[ -d "$SITE_BROWSER_SPECS_DIR" ]] ||
     log "No browser specs of the site's own: no ${SITE_BROWSER_SPECS_DIR#"$PROJECT_DIR"/}/"
   for folder in "${LEFT_OUT_FOLDERS[@]}"; do
-    log "Left out: the tests in $folder/, a plugin the dev site does not install"
+    log "Left out: the tests in ${folder%%$'\t'*}/: ${folder#*$'\t'}"
   done
   is_this_repository_site && return 0
   for entry in "${THIS_SITE_ONLY_SCENARIOS[@]}"; do
@@ -92,7 +89,7 @@ log_left_out_folders() {
 is_left_out_scenario() {
   local scenario="$1" folder entry
   for folder in "${LEFT_OUT_FOLDERS[@]}"; do
-    [[ "$scenario" == "$TOOLS_DIR/tests/scenario/$folder/"* ]] && return 0
+    [[ "$scenario" == "$TOOLS_DIR/tests/scenario/${folder%%$'\t'*}/"* ]] && return 0
   done
   is_this_repository_site && return 1
   for entry in "${THIS_SITE_ONLY_SCENARIOS[@]}"; do
@@ -102,26 +99,25 @@ is_left_out_scenario() {
 }
 
 # The container sees only tests/e2e/ and, read-only, the site's own browser specs (its
-# tests/browser/, inside tests/e2e/ at specs/dev/site/), the contact form's
-# messages, which a test expects the visitor to see, site.json, whose test pages the specs check,
-# and the test pages' files (the site's tests/dev-content/), where the
-# component tests find the pages that use their component. The folders left out reach
+# tests/browser/, inside tests/e2e/ at specs/dev/site/), the contact form's messages if the site
+# has the form, which a test expects the visitor to see, site.json, whose test pages the specs
+# check, and the test pages' files (the site's tests/dev-content/), where the component tests find
+# the pages that use their component. The folders left out reach
 # Playwright's config as TESTS_LEFT_OUT. Host networking lets it reach the site on localhost, as
 # rootless Docker publishes the port in the network the container then shares.
 # The admin's and the Editor's logins go by name, so the dev site's generated passwords stay off
 # the command line. They unlock only this throwaway site, whose admin screens the tests use.
 browser_tests() {
-  local tests_left_out site_specs_mount
-  tests_left_out="$(IFS=,; printf '%s' "${LEFT_OUT_FOLDERS[*]}")"
+  local tests_left_out site_specs_mount contact_form_options
+  tests_left_out="$(printf '%s\n' "${LEFT_OUT_FOLDERS[@]}" | cut -f1 | paste -sd ,)"
   mapfile -t site_specs_mount < <(site_browser_specs_mount_options)
+  mapfile -t contact_form_options < <(contact_form_browser_options "$CONTACT_FORM_FILE" "$CONTACT_FORM_MESSAGES_FILE")
   docker run --rm --network host -w /e2e \
-    -v "$TOOLS_DIR/tests/e2e:/e2e" "${site_specs_mount[@]}" \
-    -v "$PROJECT_DIR/config/contact-form-messages.json:/config/contact-form-messages.json:ro" \
+    -v "$TOOLS_DIR/tests/e2e:/e2e" "${site_specs_mount[@]}" "${contact_form_options[@]}" \
     -v "$SITE_SETTINGS_FILE:/config/site.json:ro" \
     -v "$SITE_DEV_CONTENT_DIR:/config/dev-content:ro" \
     -v "$NPM_CACHE_VOLUME:/root/.npm" \
     -e "DEV_BASE_URL=http://localhost:${DEV_SITE_PORT}" -e "DEV_MAIL_URL=http://localhost:${DEV_MAIL_UI_PORT}" \
-    -e CONTACT_FORM_MESSAGES=/config/contact-form-messages.json \
     -e SITE_SETTINGS=/config/site.json -e DEV_CONTENT=/config/dev-content \
     -e "TESTS_LEFT_OUT=$tests_left_out" \
     -e DEV_ADMIN_USER -e DEV_ADMIN_PASSWORD -e DEV_ADMIN_EMAIL \
@@ -181,7 +177,7 @@ main() {
   # Written again for the site the guard just found running: bin/check and bin/screenshots write
   # it for this repository's site, and the scenario checks reach the dev site through it.
   write_site_compose_file
-  mapfile -t LEFT_OUT_FOLDERS < <(left_out_test_folders)
+  mapfile -t LEFT_OUT_FOLDERS < <(left_out_test_folders "$TOOLS_DIR/tests" "$(installed_plugin_slugs)" "$CONTACT_FORM_FILE")
   readonly LEFT_OUT_FOLDERS
   log_left_out_folders
   run_all_tests

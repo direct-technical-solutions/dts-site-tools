@@ -6,6 +6,43 @@ changed `site.json` field, and every change to what `bin/check` gives a site's o
 versions follow [Semantic Versioning](https://semver.org/), where below 1.0 a minor version may
 change how a site calls the tools.
 
+## [Unreleased]
+
+### Added
+
+- `bin/dev-site` refuses to start when `config/contact-form.txt` exists but
+  `config/contact-form-mail.json` or `config/contact-form-messages.json` does not, naming the
+  missing file (`site_packages_contact_form_files_problem` in `tools/site-packages.sh`). Until now
+  a missing mail file gave the form an empty mail setting silently, and a missing messages file
+  stopped the build without saying why.
+
+### Changed
+
+- The contact form's tests have their own folders, so a site without the form leaves them out:
+  `tests/e2e/specs/dev/generic/contact-form.spec.ts` is now
+  `tests/e2e/specs/dev/contact-form/contact-form.spec.ts`, and the scenario check
+  `tests/scenario/generic/dev-contact-form-settings.sh` is now
+  `tests/scenario/contact-form/dev-contact-form-settings.sh`.
+- `bin/test`'s "Left out:" lines give each folder its own reason.
+- Four browser test titles say "centered" and "color", `dev-stylesheet-versions.sh` says
+  "labeled" in its output, and the weekly versions check's test-server issue no longer cites a
+  plan; the tools' comments no longer cite the first site's plan and use American spellings. A
+  comment in `tools/plugin-workflows/check.yml` changed ("canceled"), so `bin/tools-pin` rewrites
+  a DTS plugin's `check.yml` on this update, as on every update.
+
+### Fixed
+
+- A site without a contact form (no `config/contact-form.txt`) passes `bin/test`: the form's
+  browser test and scenario check are left out and named, and the form's messages file is neither
+  mounted nor named to the browser tests, so Docker no longer creates an empty
+  `config/contact-form-messages.json` folder in the site. The theme's form-styles test
+  (`component-styles.spec.ts`) requires a page with a form only on a site that has one.
+
+### Removed
+
+- The refusal of the form's files under their names from before 0.8.0, in `bin/dev-site` and
+  `bin/test` (`site_packages_old_form_files_problem`): every site on the tools has renamed them.
+
 ## [0.8.0] - 2026-11-30
 
 ### Added

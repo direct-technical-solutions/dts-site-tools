@@ -199,8 +199,8 @@ expect_explanation_difference() {
 # bin/dev-site's refusals, and the site packages' rules, tried on known examples
 # (tests/tools/dev-site/): an update that changes more than WordPress.org plugins (it may not merge
 # itself), a download from outside WordPress.org, a theme with no folder, a test page without its
-# content file, a plugin it cannot install, and the contact form without its plugin are each
-# refused, naming what is wrong; the good examples are accepted.
+# content file, a plugin it cannot install, and the contact form without its plugin or without
+# its mail file are each refused, naming what is wrong; the good examples are accepted.
 dev_site_refusals_refuse_bad_examples() {
   local failed=0
   site_folder_refusals_refuse_bad_examples || failed=1
@@ -238,6 +238,12 @@ site_package_refusals_refuse_bad_examples() {
     "$(site_packages_contact_form_problem "$examples/contact-form.txt" "$examples/lock-without-form-plugin.json")" || failed=1
   expect_acceptance "lock-with-form-plugin.json" \
     "$(site_packages_unsupported_plugins "$good")$(site_packages_contact_form_problem "$examples/contact-form.txt" "$good")$(site_packages_download_problems "$good")" || failed=1
+  expect_refusal "contact-form.txt without its mail file" "config/contact-form-mail.json" \
+    "$(site_packages_contact_form_files_problem "$examples/contact-form.txt" \
+      "$examples/contact-form-mail.json" "$examples/contact-form-messages.json")" || failed=1
+  expect_acceptance "complete-form/, all three of the form's files" \
+    "$(site_packages_contact_form_files_problem "$examples/complete-form/contact-form.txt" \
+      "$examples/complete-form/contact-form-mail.json" "$examples/complete-form/contact-form-messages.json")" || failed=1
   dts_plugin_refusals_refuse_bad_examples || failed=1
   return "$failed"
 }
@@ -436,6 +442,7 @@ run_tools_tests() {
   run_check "The dev-site guard on known examples" tools_test dev-site-guard
   run_check "The tools find the site with the tools apart" tools_test paths
   run_check "The site's own plugins found, with or without plugins/" tools_test site-plugins
+  run_check "The tests left out for a site, with and without a contact form" tools_test left-out-tests
   run_check "Each site's own downloaded plugins read (SITE_DIR)" tools_test site-packages-dir
   run_check "The workflows' pin on known examples" tools_test tools-pin
   run_check "The plugin checks' rules on known examples" tools_test plugin-check

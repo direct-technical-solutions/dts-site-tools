@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { siteHasContactForm } from '../helpers/contact-form';
 import { loadsStylesheet } from '../helpers/stylesheets';
 import { TEST_PATHS, pagesUsing } from '../helpers/test-pages';
 
@@ -45,13 +46,22 @@ test('the header and footer styles load on every page', async ({ page }) => {
 	}
 });
 
-test("the form's styles load exactly on the pages with a form", async ({ page }) => {
+test("the form's styles load exactly on the pages with a form", async ({ page }, testInfo) => {
 	let pagesWithForm = 0;
 	for (const path of TEST_PATHS) {
 		await page.goto(path);
 		const hasForm = (await page.locator(FORM).count()) > 0;
 		pagesWithForm += hasForm ? 1 : 0;
 		expect(await loadsStylesheet(page, FORM_STYLES), `${FORM_STYLES} on ${path}, which ${hasForm ? 'has' : 'has no'} form`).toBe(hasForm);
+	}
+	if (!siteHasContactForm()) {
+		// A site without a form may have no page with one; the check above still holds every page
+		// to loading the form's styles only where a form is.
+		testInfo.annotations.push({
+			type: 'no contact form',
+			description: 'the site has no config/contact-form.txt, so no page needs a form',
+		});
+		return;
 	}
 	expect(pagesWithForm, 'the pages with a form').toBeGreaterThan(0);
 });
