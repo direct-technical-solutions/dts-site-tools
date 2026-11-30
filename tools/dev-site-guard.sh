@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Which site's dev site is running (template plan 1.6c-2): every site's dev site uses the same port
+# Which site's dev site is running: every site's dev site uses the same port
 # (.env's DEV_SITE_PORT) and the one compose.site.yaml, so only one runs at a time, and a build or
 # a test run must be sure the running one is the site it was asked for (SITE_DIR). Docker labels
 # each container with its Compose project, "<slug>-dev" (tools/site-settings.sh), which names the

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The file rules of a DTS plugin's repository (template plan T25, T26), which bin/plugin-check
+# The file rules of a DTS plugin's repository, which bin/plugin-check
 # runs: the Composer name and type a site installs it by, the main file that name leads to, the
 # header that keeps WordPress.org from updating it, the version the changelog's newest release
 # names, what the release download leaves out and, before and on a release, the tag. Each rule
@@ -71,7 +71,7 @@ plugin_header_problems() {
 
 # The version a release carries is written down: CHANGELOG.md's newest release is the header's
 # version. Checked on every pull request, so a release is right before it is tagged; a pushed tag
-# can be removed only by switching its ruleset off (template plan T26).
+# can be removed only by switching its ruleset off.
 plugin_changelog_problems() {
   local plugin_dir="$1" changelog="$1/CHANGELOG.md" slug version newest
   slug="$(plugin_slug_of "$plugin_dir")"
@@ -96,7 +96,7 @@ plugin_tag_problems() {
 }
 
 # What only the checks need, never a site that installs the plugin: GitHub's archive of a release
-# leaves these out (.gitattributes' export-ignore), so they are never deployed (T25, D4).
+# leaves these out (.gitattributes' export-ignore), so they are never deployed.
 readonly PLUGIN_FILES_LEFT_OUT_OF_DOWNLOAD=(.gitattributes .github composer.lock phpcs.xml.dist phpstan.neon.dist)
 
 # Each of those paths is export-ignore, as git reads .gitattributes (GitHub builds its archive with

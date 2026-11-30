@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# What a site's checks (bin/check), a DTS plugin's (bin/plugin-check, template plan T26) and the
-# tools' self-check (tests/tools/check-tools.sh) share (template plan T20): the runner that keeps
+# What a site's checks (bin/check), a DTS plugin's (bin/plugin-check) and the
+# tools' self-check (tests/tools/check-tools.sh) share: the runner that keeps
 # going after a failure and reports at the end, and the checks they run on packages and workflows
 # alike (Composer, npm, actionlint). Sourced, never run; the sourcing script defines TOOLS_DIR,
 # CHECK_LOG_NAME (the name its log lines carry) and, before using the containers,
@@ -11,7 +11,7 @@ FAILED_CHECKS=()
 
 # The PHP checkers are started by their packages' own files, relative to the folder holding
 # vendor/, never by Composer's launchers in vendor/bin/: a site installs the tools with its
-# bin-dir set to bin/ (template plan T18), which puts every package's launchers there and leaves
+# bin-dir set to bin/, which puts every package's launchers there and leaves
 # vendor/bin/ empty. The packages' own files stay in vendor/ whatever the bin-dir.
 readonly PHPCS_ENTRY="vendor/squizlabs/php_codesniffer/bin/phpcs"
 readonly PHPSTAN_ENTRY="vendor/phpstan/phpstan/phpstan"
@@ -154,7 +154,7 @@ check_exceptions_still_reported() {
 
 # The Playwright container type-checks the browser tests (tests/e2e/, where npm installs
 # node_modules, ignored by git, from the lock file) with the extra mounts given: a site's own
-# specs, read-only, where bin/test mounts them (template plan T19), or none.
+# specs, read-only, where bin/test mounts them, or none.
 typescript_check_with() {
   docker run --rm -w /e2e \
     -v "$TOOLS_DIR/tests/e2e:/e2e" "$@" \

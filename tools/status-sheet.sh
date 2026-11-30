@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The status sheet held to the site standard (template plan 1.5d-4): a site's records/status.md
+# The status sheet held to the site standard: a site's records/status.md
 # against the blank sheet, tools/status-sheet-blank.md, which lists every item of the handbook's
 # chapter 12. Sourced by bin/check and tested on known examples by tests/tools/status-sheet/run.sh.
 # Needs bash, awk, grep and sort.
@@ -77,7 +77,7 @@ status_sheet_test_exists() {
 }
 
 # Every path or test file in backticks must exist, in the site's repository or in the tools' folder
-# (template plan T19): the sheet names both, and the two are apart once the tools are installed.
+# too: the sheet names both, and the two are apart once the tools are installed.
 status_sheet_file_problems() {
   local item="$1" check="$2" project_root="$3" tools_root="$4" name
   while IFS= read -r name; do

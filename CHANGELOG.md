@@ -30,6 +30,12 @@ change how a site calls the tools.
   `site_packages_booking_form_problem` (`tools/site-packages.sh`) is now
   `site_packages_contact_form_problem`, for a site's own checks that call it. Staging's and live's
   forms are typed in by hand and are not affected.
+- The tools' comments and `docs/TOOLS.md` give their reasons in plain words instead of citing the
+  first site's plan, and `SITE_DIR`'s example is a second site kept in a folder of the
+  repository. A comment in `tools/site-workflows/check.yml` changed ("canceled"), so
+  `bin/tools-pin` rewrites the site's `check.yml` on this update, as on every update.
+- `tools/site-settings.md`'s `slug` entry is corrected: the theme's PHP constants carry the fixed
+  prefix `DTSTHEME_`, never the slug.
 
 - `bin/check`'s component check (`tools/theme-components.sh`) finds the stylesheets a theme names
   one by one in `functions.php` and every PHP file under `includes/` (until now only

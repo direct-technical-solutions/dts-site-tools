@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The routines' two files kept in step (template plan 1.5c): docs/ROUTINES.md, the same for every
+# The routines' two files kept in step: docs/ROUTINES.md, the same for every
 # site, links each site's detail to a heading of docs/SITE_SPECIFIC_ROUTINES.md as
 # "SITE_SPECIFIC_ROUTINES.md#<anchor>". Sourced by bin/check and tested on known examples by
 # tests/tools/routines/run.sh. Needs bash, grep, sed and sort.

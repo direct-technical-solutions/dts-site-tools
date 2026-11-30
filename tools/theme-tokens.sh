@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The design tokens a site's look must define (template plan 1.6b, T13): every token the component
+# The design tokens a site's look must define: every token the component
 # stylesheets, or the theme.json itself, read as var(--wp--custom--…), var(--wp--preset--color--…)
 # or var(--wp--preset--shadow--…) is defined in that theme.json. CSS treats an undefined token as
 # unset and says nothing, so a site's look (this site's, the starter's) missing one would quietly

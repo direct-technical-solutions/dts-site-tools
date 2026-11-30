@@ -23,7 +23,7 @@ plugin_header_version() {
 
 # Succeeds when the main file declares "Update URI: false". Without it WordPress would offer a
 # WordPress.org plugin of the same name as an update and replace the site's code with a
-# stranger's (plan step 8b).
+# stranger's.
 plugin_never_updated_from_wordpress_org() {
   local main_file="$1"
   grep -qE '^ \* Update URI: +false$' "$main_file" 2>/dev/null

@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# Reading and checking site.json, the site's facts (template plan T7), against the rules in
+# Reading and checking site.json, the site's facts, against the rules in
 # tools/site-settings.jq and the explanation in tools/site-settings.md. Needs jq. Sourced, never
 # run; the sourcing script defines TOOLS_DIR and PROJECT_DIR (tools/paths.sh).
 
-# The site the tools work on (template plan 1.6c, T14): this repository's own, unless SITE_DIR
-# names another site's folder (the starter's, SITE_DIR=starter), laid out the same way: site.json
-# at its top, its test pages' text in tests/dev-content/, its own build steps in
+# The site the tools work on: this repository's own, unless SITE_DIR names another site's
+# folder (a second site kept in this repository, SITE_DIR=second-site), laid out the same way:
+# site.json at its top, its test pages' text in tests/dev-content/, its own build steps in
 # tests/dev-setup.sh (optional) and its theme in themes/. A relative SITE_DIR is read from the
 # site's repository (PROJECT_DIR), wherever the command is typed. Its downloaded plugins are its
-# own too (site-packages/, template plan T28); the plugins (plugins/) and the contact form's files
-# (config/) stay the repository's. Never exported by this file: a SITE_DIR the user sets reaches
+# own too (site-packages/); the plugins (plugins/) and the contact form's files (config/) stay
+# the repository's. Never exported by this file: a SITE_DIR the user sets reaches
 # the scenario checks and tests a script starts through the user's own environment, and an unset
 # one leaves every tool, a stand-in copy under test included, on its own repository.
 SITE_DIR="${SITE_DIR:-$PROJECT_DIR}"
@@ -20,7 +20,7 @@ readonly SITE_SETTINGS_FILE="$SITE_DIR/site.json"
 readonly SITE_THEMES_DIR="$SITE_DIR/themes"
 readonly SITE_DEV_CONTENT_DIR="$SITE_DIR/tests/dev-content"
 readonly SITE_DEV_SETUP_FILE="$SITE_DIR/tests/dev-setup.sh"
-# The site's own browser specs (template plan T19), optional: mounted by bin/test and bin/check's
+# The site's own browser specs, optional: mounted by bin/test and bin/check's
 # type check into the tools' tests/e2e/specs/dev/site/, where they run with the shared specs.
 readonly SITE_BROWSER_SPECS_DIR="$SITE_DIR/tests/browser"
 readonly SITE_BROWSER_SPECS_MOUNT_POINT="/e2e/specs/dev/site"
@@ -28,7 +28,7 @@ readonly SITE_SETTINGS_EXPLANATION="$TOOLS_DIR/tools/site-settings.md"
 readonly SITE_SETTINGS_RULES_DIR="$TOOLS_DIR/tools"
 # Written from site.json (write_site_compose_file); ignored by git, never edited by hand.
 readonly SITE_COMPOSE_FILE="$PROJECT_DIR/compose.site.yaml"
-# The components' example pages (template plan T10): neutral content showing each component,
+# The components' example pages: neutral content showing each component,
 # which travels with the component tests; bin/dev-site builds one page per file, at the file's
 # name, outside the menu, and bin/check looks there for every component. The browser tests find
 # the same folder from their own (tests/e2e/specs/dev/helpers/test-pages.ts), as the test
@@ -49,7 +49,7 @@ site_settings_problems() {
   site_settings_jq 'site_settings_problems' -r "$settings_file"
 }
 
-# A theme's site-facts.json (template plan 2.4b-2, T31): the site's facts the shared theme code
+# A theme's site-facts.json: the site's facts the shared theme code
 # reads, at the top of the theme's folder. Its rules are in tools/site-facts.jq.
 readonly SITE_FACTS_FILE_NAME="site-facts.json"
 
@@ -104,7 +104,7 @@ refuse_other_site() {
   return 1
 }
 
-# The Docker names built from the site's slug (template plan T7): the download caches, and the dev
+# The Docker names built from the site's slug: the download caches, and the dev
 # site's database volume, which Docker Compose names "<project>_db_data" after compose.dev.yaml's
 # project, "<slug>-dev". They are the names this site always had, so no cache or database is lost.
 # Sets COMPOSER_CACHE_VOLUME, NPM_CACHE_VOLUME and DEV_DATABASE_VOLUME. Refuses, with a message,
@@ -129,8 +129,7 @@ site_settings_query() {
 # of the site: a word of the settings file's namesSharedCodeMustNotUse (the site's names and its
 # host's), matched as plain text, whatever its case, as grep prints it ("<file>:<line>:<text>");
 # nothing when none does. Code shared with other sites (the plugins, the tools) must name nothing
-# of any one of them, and each site checks the shared code it uses against its own names
-# (template plan T20, T26).
+# of any one of them, and each site checks the shared code it uses against its own names.
 site_settings_names_in() {
   local settings_file="$1" name patterns=()
   shift
@@ -183,7 +182,7 @@ site_plugin_folders() {
 
 # A folder as compose.site.yaml names it: relative to the site's repository, where Compose reads
 # the recipe, when the folder is inside it (the file then names no home folder); absolute
-# otherwise, as the tools' own folder is once they are installed apart (template plan T19).
+# otherwise, as the tools' own folder is once they are installed apart.
 compose_mount_source() {
   local folder="$1"
   if [[ "$folder" == "$PROJECT_DIR"/* ]]; then
@@ -202,10 +201,10 @@ dev_compose_files() {
     "$(compose_mount_source "$SITE_COMPOSE_FILE")"
 }
 
-# Writes compose.site.yaml, the dev site's own part of its recipe, from site.json (template plan
-# 1.2f): the project's name ("<slug>-dev", which also names the database volume) and the folders
+# Writes compose.site.yaml, the dev site's own part of its recipe, from site.json:
+# the project's name ("<slug>-dev", which also names the database volume) and the folders
 # mounted read-only, the theme, each of the site's own plugins and the tools' dev-only must-use
-# plugins (template plan T19), for the site and for WP-CLI. compose.dev.yaml holds the rest, the
+# plugins, for the site and for WP-CLI. compose.dev.yaml holds the rest, the
 # same for every site; Docker Compose merges the two. Written whole by bin/dev-site, bin/check and
 # bin/screenshots each time they start, so it follows site.json; replaced in one step, so a
 # reader never sees half a file.

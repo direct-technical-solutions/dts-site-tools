@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# The shared theme code's components (plan D29), held to two rules every site's theme follows
-# (template plan T30; until 0.5.0 they were a site's own checks, tests/checks/components.sh):
+# The shared theme code's components, held to two rules every site's theme follows
+# (until 0.5.0 they were a site's own checks, tests/checks/components.sh):
 # the component stylesheets the theme names and the files in assets/css/components/ match, both
 # ways, since WordPress silently loads nothing for a name without a file; and every component of
 # the theme's own (named site-…) appears on the components' example pages or in the theme's
-# template parts, so the browser tests see it on neutral content whatever a site's pages hold
-# (template plan T10). The theme's PHP names carry the fixed prefix every site shares (T30), never
+# template parts, so the browser tests see it on neutral content whatever a site's pages hold.
+# The theme's PHP names carry the fixed prefix every site shares, never
 # one taken from a site's slug. Sourced by bin/check and tested on known examples by
 # tests/tools/theme-components/run.sh. Needs bash, find, grep, sed, sort and comm.
 
