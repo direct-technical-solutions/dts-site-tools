@@ -18,14 +18,18 @@ theme_components_in_block_list() {
     grep -oE "'[a-z0-9-]+'" | tr -d "'" | sort -u
 }
 
-# Every component stylesheet the theme names: the block components, the form's (loaded by page)
-# and the video facade's (loaded with a page's videos, includes/video-facade.php).
+# Every component stylesheet the theme names: the block components (listed in functions.php)
+# and the stylesheets named one by one (<PREFIX>_…_STYLESHEET, such as the form's, loaded by
+# page, and the video facade's, loaded with a page's videos), in functions.php or any PHP file
+# under includes/, subfolders too, since the tools must not depend on how a theme arranges its
+# own files.
 theme_components_named() {
-  local theme_dir="$1" php_files=()
-  [[ -f "$theme_dir/includes/video-facade.php" ]] && php_files+=("$theme_dir/includes/video-facade.php")
+  local theme_dir="$1" php_files
+  # find instead of a glob: a sourced function must not change the caller's nullglob setting.
+  mapfile -t php_files < <(find "$theme_dir/includes" -name '*.php' -type f 2>/dev/null | sort)
   {
     theme_components_in_block_list "$theme_dir"
-    sed -nE "s#^const ${THEME_COMPONENTS_PHP_PREFIX}_(FORM|VIDEO_FACADE)_STYLESHEET *= 'assets/css/components/([a-z0-9-]+)\.css';#\2#p" \
+    sed -nE "s#^const ${THEME_COMPONENTS_PHP_PREFIX}_[A-Z0-9_]+_STYLESHEET *= 'assets/css/components/([a-z0-9-]+)\.css';#\1#p" \
       "$theme_dir/functions.php" "${php_files[@]}"
   } | sort -u
 }

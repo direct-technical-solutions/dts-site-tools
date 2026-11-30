@@ -6,6 +6,18 @@ changed `site.json` field, and every change to what `bin/check` gives a site's o
 versions follow [Semantic Versioning](https://semver.org/), where below 1.0 a minor version may
 change how a site calls the tools.
 
+## [Unreleased]
+
+### Changed
+
+- `bin/check`'s component check (`tools/theme-components.sh`) finds the stylesheets a theme names
+  one by one in `functions.php` and every PHP file under `includes/` (until now only
+  `functions.php` and `includes/video-facade.php`), and counts any `DTSTHEME_…_STYLESHEET`
+  constant (until now only the form's and the video facade's). A theme can move its code into its
+  own `includes/` files, or add a component with its own stylesheet, without a tools release.
+  The block components' list, `DTSTHEME_COMPONENT_STYLES`, stays in `functions.php`. Every theme
+  that passed before still passes.
+
 ## [0.7.0] - 2026-11-27
 
 ### Changed
