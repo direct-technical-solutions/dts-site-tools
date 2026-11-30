@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# The shared theme code's components (plan D29), held to two rules every site's theme follows
-# (template plan T30; until 0.5.0 they were a site's own checks, tests/checks/components.sh):
+# The shared theme code's components, held to two rules every site's theme follows
+# (until 0.5.0 they were a site's own checks, tests/checks/components.sh):
 # the component stylesheets the theme names and the files in assets/css/components/ match, both
 # ways, since WordPress silently loads nothing for a name without a file; and every component of
 # the theme's own (named site-…) appears on the components' example pages or in the theme's
-# template parts, so the browser tests see it on neutral content whatever a site's pages hold
-# (template plan T10). The theme's PHP names carry the fixed prefix every site shares (T30), never
+# template parts, so the browser tests see it on neutral content whatever a site's pages hold.
+# The theme's PHP names carry the fixed prefix every site shares, never
 # one taken from a site's slug. Sourced by bin/check and tested on known examples by
 # tests/tools/theme-components/run.sh. Needs bash, find, grep, sed, sort and comm.
 
@@ -18,14 +18,18 @@ theme_components_in_block_list() {
     grep -oE "'[a-z0-9-]+'" | tr -d "'" | sort -u
 }
 
-# Every component stylesheet the theme names: the block components, the form's (loaded by page)
-# and the video facade's (loaded with a page's videos, includes/video-facade.php).
+# Every component stylesheet the theme names: the block components (listed in functions.php)
+# and the stylesheets named one by one (<PREFIX>_…_STYLESHEET, such as the form's, loaded by
+# page, and the video facade's, loaded with a page's videos), in functions.php or any PHP file
+# under includes/, subfolders too, since the tools must not depend on how a theme arranges its
+# own files.
 theme_components_named() {
-  local theme_dir="$1" php_files=()
-  [[ -f "$theme_dir/includes/video-facade.php" ]] && php_files+=("$theme_dir/includes/video-facade.php")
+  local theme_dir="$1" php_files
+  # find instead of a glob: a sourced function must not change the caller's nullglob setting.
+  mapfile -t php_files < <(find "$theme_dir/includes" -name '*.php' -type f 2>/dev/null | sort)
   {
     theme_components_in_block_list "$theme_dir"
-    sed -nE "s#^const ${THEME_COMPONENTS_PHP_PREFIX}_(FORM|VIDEO_FACADE)_STYLESHEET *= 'assets/css/components/([a-z0-9-]+)\.css';#\2#p" \
+    sed -nE "s#^const ${THEME_COMPONENTS_PHP_PREFIX}_[A-Z0-9_]+_STYLESHEET *= 'assets/css/components/([a-z0-9-]+)\.css';#\1#p" \
       "$theme_dir/functions.php" "${php_files[@]}"
   } | sort -u
 }

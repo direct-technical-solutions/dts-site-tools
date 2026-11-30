@@ -23,9 +23,9 @@ A short name for the site, used to name the dev site's storage in Docker (its da
 download caches) and, from there, other names. Lower-case letters, digits and dashes only,
 starting with a letter or digit, since Docker allows few characters in its names. Example:
 `"my-site"`. Changing it gives the dev site new, empty storage and new caches; the old ones stay
-until they are removed. The site's theme names its PHP constants after the slug too, in capitals
-with dashes as underscores (`"my-site"` gives `MY_SITE_`), and `bin/check` finds the theme's
-component list by that name (`MY_SITE_COMPONENT_STYLES`).
+until they are removed. The theme's PHP constants do not use it: they carry the fixed prefix
+`DTSTHEME_` that every site shares, so the shared theme code needs no renaming, and `bin/check`
+finds the component list as `DTSTHEME_COMPONENT_STYLES`.
 
 ### devSiteTitle
 

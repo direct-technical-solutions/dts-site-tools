@@ -6,6 +6,45 @@ changed `site.json` field, and every change to what `bin/check` gives a site's o
 versions follow [Semantic Versioning](https://semver.org/), where below 1.0 a minor version may
 change how a site calls the tools.
 
+## [0.8.0] - 2026-11-30
+
+### Added
+
+- `bin/dev-site` and `bin/test` refuse to start while `config/` still holds a form file under its old name
+  (`booking-form.txt`, `booking-form-mail.json`, `booking-form-messages.json`), naming the new
+  one. Without it, a missed rename would leave the dev site without its form and nothing would
+  say why. It will be removed in a later release, once the first site's own rename is merged.
+
+### Changed
+
+- **Breaking, for sites:** the booking form is now the contact form, the name every site's form
+  fits. Each site renames, in the same change that raises the tools to this release:
+  - `config/booking-form.txt`, `config/booking-form-mail.json` and
+    `config/booking-form-messages.json` to `config/contact-form.txt`,
+    `config/contact-form-mail.json` and `config/contact-form-messages.json`;
+  - the form's title in the shortcode on its test page (`tests/dev-content/`), to
+    `[contact-form-7 title="Contact form"]`: the dev site now creates the form as "Contact form".
+
+  With them, `tests/e2e/specs/dev/generic/booking-form.spec.ts` is now `contact-form.spec.ts`,
+  the scenario check `dev-booking-form-settings.sh` is now `dev-contact-form-settings.sh`, and
+  `site_packages_booking_form_problem` (`tools/site-packages.sh`) is now
+  `site_packages_contact_form_problem`, for a site's own checks that call it. Staging's and live's
+  forms are typed in by hand and are not affected.
+- The tools' comments and `docs/TOOLS.md` give their reasons in plain words instead of citing the
+  first site's plan, and `SITE_DIR`'s example is a second site kept in a folder of the
+  repository. A comment in `tools/site-workflows/check.yml` changed ("canceled"), so
+  `bin/tools-pin` rewrites the site's `check.yml` on this update, as on every update.
+- `tools/site-settings.md`'s `slug` entry is corrected: the theme's PHP constants carry the fixed
+  prefix `DTSTHEME_`, never the slug.
+
+- `bin/check`'s component check (`tools/theme-components.sh`) finds the stylesheets a theme names
+  one by one in `functions.php` and every PHP file under `includes/` (until now only
+  `functions.php` and `includes/video-facade.php`), and counts any `DTSTHEME_…_STYLESHEET`
+  constant (until now only the form's and the video facade's). A theme can move its code into its
+  own `includes/` files, or add a component with its own stylesheet, without a tools release.
+  The block components' list, `DTSTHEME_COMPONENT_STYLES`, stays in `functions.php`. Every theme
+  that passed before still passes.
+
 ## [0.7.0] - 2026-11-27
 
 ### Changed
@@ -273,7 +312,8 @@ change how a site calls the tools.
   PHPCSUtils 1.2.3, PHPCSExtra 1.5.1, PHPStan 2.3.5, PHPStan for WordPress 2.0.4 and the
   WordPress stubs 7.1.2.
 
-[Unreleased]: https://github.com/direct-technical-solutions/dts-site-tools/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/direct-technical-solutions/dts-site-tools/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/direct-technical-solutions/dts-site-tools/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/direct-technical-solutions/dts-site-tools/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/direct-technical-solutions/dts-site-tools/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/direct-technical-solutions/dts-site-tools/compare/v0.4.2...v0.5.0

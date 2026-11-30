@@ -72,6 +72,18 @@ expect_agreeing_themes() {
   write_example "$AGREEING_FILES" '<p class="site-media"></p>'
   printf '<header class="site-hero"></header>\n' >"$EXAMPLES_DIR/theme/parts/header.html"
   expect_none "a component shown only in a template part" || failed=1
+  # A theme may keep its code in any includes/ file, so a stylesheet named outside functions.php
+  # and the video facade's file must still count as named.
+  write_example "$AGREEING_FILES" "$AGREEING_PAGE"
+  sed -i '/_FORM_STYLESHEET/d' "$EXAMPLES_DIR/theme/functions.php"
+  printf "<?php\nconst DTSTHEME_FORM_STYLESHEET = 'assets/css/components/form.css';\n" >"$EXAMPLES_DIR/theme/includes/form.php"
+  expect_none "a stylesheet named in another includes/ file" || failed=1
+  # A new component may bring its own stylesheet constant, under any name ending in _STYLESHEET,
+  # digits included, and the file may sit in a subfolder of includes/.
+  write_example "$AGREEING_FILES gallery" "$AGREEING_PAGE"
+  mkdir -p "$EXAMPLES_DIR/theme/includes/components"
+  printf "<?php\nconst DTSTHEME_GALLERY2_STYLESHEET = 'assets/css/components/gallery.css';\n" >"$EXAMPLES_DIR/theme/includes/components/gallery.php"
+  expect_none "a stylesheet under a constant of any name, in a subfolder of includes/" || failed=1
   return "$failed"
 }
 

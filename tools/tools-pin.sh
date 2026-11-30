@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# The workflows that call the tools' reusable workflows (template plan 2.1c, T18, T22, T26), in a
+# The workflows that call the tools' reusable workflows, in a
 # site's repository or a DTS plugin's, written from the templates for that kind of repository
 # (tools/site-workflows/ or tools/plugin-workflows/) with the commit of the tools release its
 # composer.lock installs, so the workflows' pin and Composer's pin name the same code.
 # bin/tools-pin writes them; bin/check (a site) and bin/plugin-check (a plugin) compare the files
 # with what bin/tools-pin would write, which catches a commit left behind (Dependabot raises the
-# Composer pin, never a reusable workflow's commit: findings of template plan 2.1b-1) and a hand
+# Composer pin, never a reusable workflow's commit) and a hand
 # edit alike. Sourced, never run; the sourcing script defines TOOLS_DIR. Needs jq, sed and cmp.
 
 readonly TOOLS_PACKAGE_NAME="dts/site-tools"

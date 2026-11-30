@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# The folders every tool needs (template plan T19), worked out in one place. Sourced, never run:
+# The folders every tool needs, worked out in one place. Sourced, never run:
 # the sourcing script defines TOOLS_DIR, the tools' own folder, from its own path (BASH_SOURCE);
 # this file then defines PROJECT_DIR, the site's repository (its .env, its records, the code
 # bin/check checks). SITE_DIR, the site worked on, is read later from PROJECT_DIR
 # (tools/site-settings.sh).
 #
-# A site gets the tools through Composer (template plan T18), which runs each command through a
+# A site gets the tools through Composer, which runs each command through a
 # small script in the site's bin/ that exports COMPOSER_RUNTIME_BIN_DIR, that bin/ folder; its
 # parent is the site's repository. The current folder is never used: it is wherever the user typed
 # the command. Without Composer's variable, the tools must be the site's own (this repository

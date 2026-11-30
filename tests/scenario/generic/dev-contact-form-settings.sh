@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Scenario (dev site): Contact Form 7's own checker accepts the booking form's mail addresses (plan
+# Scenario (dev site): Contact Form 7's own checker accepts the contact form's mail addresses (plan
 # step 5e). The dev site replaces the sender when sending, so a sending test cannot show this; an
 # invalid address once reached staging that way.
 set -Eeuo pipefail
@@ -8,7 +8,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/../lib.sh"
 
 # In single quotes on purpose: PHP's variables are for WP-CLI, not this shell.
 # shellcheck disable=SC2016
-readonly CHECK_PHP='$form = wpcf7_get_contact_form_by_title( "Booking form" );
+readonly CHECK_PHP='$form = wpcf7_get_contact_form_by_title( "Contact form" );
 $validator = new WPCF7_ConfigValidator( $form );
 $validator->validate();
 foreach ( array( "mail.sender", "mail.recipient", "mail.additional_headers" ) as $section ) {
