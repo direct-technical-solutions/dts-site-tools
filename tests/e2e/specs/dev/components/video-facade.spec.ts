@@ -1,14 +1,14 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { pagesUsing } from '../helpers/test-pages';
 
-// Protects the click-to-load videos (includes/video-facade.php, assets/js/video-facade.js, plan 9v;
+// Protects the click-to-load videos (includes/video-facade.php, assets/js/video-facade.js;
 // handbook 12, 8.5): a page with videos loads nothing from YouTube until the visitor plays one, each
 // video showing its picture from the site itself and a play button named after the video; playing
 // it, by click or Enter, puts YouTube's privacy-enhanced player in its place, set to play and ready
 // for the video script's commands, holding the keyboard focus after Enter; without JavaScript, or
 // for a video without a title or a secure player origin, the picture is a link to the video on
 // YouTube. Replaces the earlier check that every player was lazy-loaded.
-// Checked on every page with a YouTube video (template plan T10), playing its first one.
+// Checked on every page with a YouTube video, playing its first one.
 const PAGES_WITH_VIDEOS = pagesUsing('wp-block-embed-youtube');
 const FACADE = 'main a.video-facade';
 const PLAY_LABEL = /^Play video: (.+)$/;
@@ -125,7 +125,7 @@ for (const path of PAGES_WITH_VIDEOS) {
 		}
 
 		// A facade the script cannot turn into a named, secure player stays the link it is without
-		// JavaScript (template plan 1.7): never a player without a name for screen readers, never one
+		// JavaScript: never a player without a name for screen readers, never one
 		// from an origin that is not https. Both cases are made by changing the first facade's
 		// attributes in the page, since the theme always writes them.
 		for (const [what, attribute, value] of [

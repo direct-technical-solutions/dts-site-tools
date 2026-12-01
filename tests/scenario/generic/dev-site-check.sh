@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Scenario (dev site): the page check (bin/site-check, template plan 1.4b) against real WordPress.
+# Scenario (dev site): the page check (bin/site-check) against real WordPress.
 # It passes on the dev site, having checked every test page in site.json; then, with the parent
 # theme switched on in place of the site's child theme (a real fault, not a stand-in), it fails,
 # naming the child theme's class. The child theme is switched back on however the check ends, and

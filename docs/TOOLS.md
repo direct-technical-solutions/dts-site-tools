@@ -2,50 +2,49 @@
 
 *"The user" is the person Claude works with; "Claude" is the assistant.*
 
-What each of this project's commands and tools does, in full: moved here word for word from the
-project's `CLAUDE.md` on 2026-11-24, which keeps a short entry per command and every rule, so that
-this detail is read when working on a tool rather than with every message. A change to a tool
-updates its entry here (and its own header comment).
-
+What each of the tools' commands does, in full, for a site that installs the tools through
+Composer, and, where an entry says so, for a DTS plugin's repository. A site's `CLAUDE.md` keeps a
+short entry per command and the site's own rules; this detail is read when working on a tool. A
+change to a tool updates its entry here and its own header comment.
 
 The scripts below need only Docker and `jq` on this computer; every tool they use runs in a
 pinned container. They read the site's facts from `site.json` and name their Docker volumes
 from its `slug`, and stop at once, naming the problem, if `site.json` breaks
 its rules.
 
-The **dev site** runs in Docker Compose (`compose.dev.yaml`): a fresh WordPress with the new child
-theme, the plugins and test content, with its settings in `.env` (created from `.env.example`
-with random secrets; never committed). This project's ports are the **101xx** block: the dev
-site on 10102, its Mailpit inbox on 10103, the rest of the block for later needs. The old site's local copy was removed;
-the real old site stays online until go-live, and the export stays in `backups/`,
-`db/` and `wordpress/`.
+The **dev site** runs in Docker Compose (`compose.dev.yaml`): a fresh WordPress with the site's
+child theme, its plugins and test content, with its settings in `.env` (created from the tools'
+`.env.example` with random secrets; never committed). Its ports are `.env`'s `DEV_SITE_PORT` and
+`DEV_MAIL_UI_PORT` (10102 and 10103 in `.env.example`).
 
-**Which site:** `bin/dev-site` and `bin/test` work on this repository's site unless `SITE_DIR`
-names another site's folder, a second site kept in a folder of this repository:
+**Which site:** `bin/dev-site` and `bin/test` work on the site of the repository they run in,
+unless `SITE_DIR` names another site's folder, a second site kept in a folder of that repository:
 `SITE_DIR=second-site bin/dev-site` builds that site's dev site (its own database, from its slug;
 the same port, so one dev site runs at a time), and `SITE_DIR=second-site bin/test` tests it, with
-that site's own browser specs instead of this site's, leaving out those of this repository's
-plugins it does not list and the screenshots check, each named in the output. Each site has its
+that site's own browser specs instead of the repository's site's, leaving out the tests of
+plugins it does not install, the contact form's tests when it has no form, and the screenshots
+check, each named in the output. Each site has its
 own downloaded plugins: `SITE_DIR=second-site` installs those in `second-site/site-packages/`,
-never this site's, so one site never installs a plugin only the other uses. Both refuse, naming
+never the other site's, so one site never installs a plugin only the other uses. Both refuse, naming
 the two sites and the command that stops the other by name, when the port is held by another
 site's dev site (`tools/dev-site-guard.sh`); to switch, `docker compose -p <slug>-dev stop` (its data stays), then `bin/dev-site` with
-the other site's `SITE_DIR`. `bin/check` always checks this repository; `bin/deploy` and
-`bin/screenshots` refuse another site. The click-to-load videos allow their own player
-(`https://www.youtube-nocookie.com`) in the security policy; a site's facts add the rest.
+the other site's `SITE_DIR`. `bin/check` always checks the repository it runs in; `bin/deploy`
+and `bin/screenshots` refuse another site.
 
 - `bin/dev-site`: builds or rebuilds the dev site from nothing (an empty database each run),
   from the site's facts in `site.json` (its theme, title, own plugins and test pages) and its
   downloaded plugins in `site-packages/composer.lock`, all checked before anything is changed:
   WordPress, the parent theme Twenty Twenty-Five at the version and SHA-256 pinned in
-  `tools/versions.sh`, the child theme and the site's own plugins (`localPlugins`: Song List,
-  Site Hardening, Editing Help) mounted read-only and activated, its downloaded plugins installed
+  `tools/versions.sh`, the child theme and the site's own plugins (`localPlugins`) mounted
+  read-only and activated, its downloaded plugins installed
   by Composer from `site-packages/composer.lock` (in the pinned Composer container, which sees only
   `site-packages/`; given `COMPOSER_AUTH` when it is set), copied in and checked: WordPress.org's
   against WordPress.org's checksums, DTS's own (`dts/<slug>`) by their release
   commit in the lock and their header's version, which must be the pin's, and as shared code:
   naming nothing in the site's `namesSharedCodeMustNotUse`, with `Update URI: false`: Contact Form 7
-  with the real contact form, titled "Contact form", from `config/contact-form.txt` and
+  with the site's contact form, when it has `config/contact-form.txt` (a site may have no form; one
+  with it needs the mail and messages files too, or the build stops naming the missing one),
+  titled "Contact form", from `config/contact-form.txt` and
   `config/contact-form-mail.json`, and its messages after sending ("sent" and "sending failed")
   from `config/contact-form-messages.json` (merged into Contact Form 7's own messages; staging and live
   get the same texts typed in by hand, in the form's Messages tab; the shared form tests need two
@@ -56,8 +55,8 @@ the other site's `SITE_DIR`. `bin/check` always checks this repository; `bin/dep
   and on, with addresses anonymized), test pages (`site.json`'s list, their text in `tests/dev-content/`, each with the
   page template its real page uses) and the components' example page (every component on neutral
   content, outside the menu), a stand-in Yoast organization (a neutral name and a picture
-  WordPress itself ships), then the site's own steps in `tests/dev-setup.sh` (here, the Song
-  List's sample songs, neutral text), a dev admin (`devadmin`, password
+  WordPress itself ships), then the site's own steps in `tests/dev-setup.sh`, if any (for example
+  sample content for one of its plugins, neutral text), a dev admin (`devadmin`, password
   `DEV_ADMIN_PASSWORD` in `.env`) and a dev Editor (`deveditor`, `DEV_EDITOR_PASSWORD`), the role
   a customer gets. To log in by hand, copy a password without showing it:
   `grep '^DEV_ADMIN_PASSWORD=' .env | cut -d= -f2- | tr -d '\n' | wl-copy`. `config/dev-mu-plugins/`, on the dev site only and never
@@ -65,44 +64,44 @@ the other site's `SITE_DIR`. `bin/check` always checks this repository; `bin/dep
   (`dev-error-origin.php`), and sends mail to Mailpit and answers for Cloudflare (`dev-site-services.php`), for YouTube's oEmbed service (so the stand-in videos are real video blocks, loading WordPress's same styles as live) and for YouTube's image server (a test picture). Needs no backup, so CI can build it
   too.
 - `bin/test`: the tests against the dev site, each in its group's folder
-  (`generic/`, `components/` and `plugins/<plugin>/`; the browser tests' shared helpers in
+  (`generic/`, `components/`, `contact-form/` and `plugins/<plugin>/`; the browser tests'
+  shared helpers in
   `helpers/`), so each group can later go with its own repository, and the site's own browser
   specs in its `tests/browser/`, mounted read-only into `tests/e2e/specs/dev/site/` (a site
   without that folder has none, which `bin/test` says; the tests of a plugin the dev
-  site does not install, own or downloaded, are left out and named): the
+  site does not install, own or downloaded, and the contact form's for a site without
+  `config/contact-form.txt`, are left out and named, each with its reason): the
   scenario checks named `tests/scenario/<group>/dev-*.sh` (bash, sharing `lib.sh`: read-only theme and plugin mounts, the
   PHP debug log's rule (`tests/scenario/debug-log.sh`: any message from the
   site's own code, and any fatal error, fails; other people's notices, warnings and deprecations
-  are shown, each with its origin), the `.env` safety stop, every stylesheet of the theme and the Song List labelled
-  by a fingerprint of its contents, embedded videos' titles read as written, the theme's patterns matching the structure its CSS expects, the editor offering only the theme's colors and sizes (`dev-editor-presets.sh`, handbook 12, 6.11)), then the browser tests in `tests/e2e/specs/dev/` in the
+  are shown, each with its origin), the `.env` safety stop, every stylesheet of the theme labeled by a
+  fingerprint of its contents, embedded videos' titles read as written, the theme's patterns matching the structure its CSS expects, the editor offering only the theme's colors and sizes (`dev-editor-presets.sh`, handbook 12, 6.11)), then the browser tests in `tests/e2e/specs/dev/` in the
   official Playwright container (`--network host`, seeing only `tests/e2e/` and, read-only,
-  `config/contact-form-messages.json`, `site.json`, whose test pages the specs that check every
+  the form's `config/contact-form-messages.json` when the site has the form, `site.json`, whose
+  test pages the specs that check every
   page read, and `tests/dev-content/`, where each component's tests find the pages that use it,
   the example page and every site page with the component's class): child theme active,
-  security headers sent, no CSP violation, no axe accessibility error at WCAG 2.2 AA, the Song
-  List's page and admin form, the contact form's mail (no visitor's name in the subject), its
+  security headers sent, no CSP violation, no axe accessibility error at WCAG 2.2 AA; for a site
+  with a contact form, its mail (no visitor's name in the subject), its
   message when sending fails (Mailpit made to refuse mail, in a serial group) and refusals, and its files loading only
   where it appears; the stylesheets loading only with what they style (the theme's components,
-  the form's, the song table's from its plugin), the bands' texture, the call-to-action panel's green and its button standing out from it, the lead text larger than body text, the hero's text and picture centred on each other with the picture's softened bottom, the features panel's buttons lined up, and the headings' even
+  the form's only where a form is, a plugin's own with its plugin), the bands' texture, the
+  call-to-action panel in its token's color and its button standing out from it, the lead text larger than body text, the hero's text and picture centered on each other with the picture's softened bottom, the features panel's buttons lined up, and the headings' even
   lines; the buttons' keyboard focus ring and
   its contrast against its band, equal sizes and equal widths in a row, no movement with reduced motion and no stuck hover
-  after a tap; the video carousel's row, label, keyboard access, end, its first and last slides centred, several carousels each with their own arrows, a carousel named after a heading directly above it, described as a carousel with "n of m" slides, an empty heading above it left out, and reduced motion; the click-to-load videos (nothing from YouTube before a video is played, each picture from the site in a 16:9 box, played by click or Enter in YouTube's privacy-enhanced player, a link to YouTube without JavaScript; their pictures fetched when a page is saved, `dev-video-pictures.sh`); the video script (one YouTube player at a time: starting one, one moved out of its carousel's view, or the visitor clicking into another, pauses the others; scrolling the page never does; loaded only where there is a video, with stand-in players instead of YouTube); one frame on every page (the header,
+  after a tap; the video carousel's row, label, keyboard access, end, its first and last slides centered, several carousels each with their own arrows, a carousel named after a heading directly above it, described as a carousel with "n of m" slides, an empty heading above it left out, and reduced motion; the click-to-load videos (nothing from YouTube before a video is played, each picture from the site in a 16:9 box, played by click or Enter in YouTube's privacy-enhanced player, a link to YouTube without JavaScript; their pictures fetched when a page is saved, `dev-video-pictures.sh`); the video script (one YouTube player at a time: starting one, one moved out of its carousel's view, or the visitor clicking into another, pauses the others; scrolling the page never does; loaded only where there is a video, with stand-in players instead of YouTube); one frame on every page (the header,
   footer, panels and carousel sharing the same edges on a computer and a phone, the panels at the theme's wide width on a wide screen, two panels in a row never touching, the call to action from the page template a section's spacing below the content); the sticky header, a link reached with the keyboard never under it, the
   menu's current-page mark, the same space before the footer after the call to action as after text in both page templates, the slimmer phone header, and the hamburger menu on a phone as a small panel under the header at the right, as wide as its links, with every link reachable, closed by its button, Escape or a tap on plain page content beside it (the theme's `menu-close-outside.js`; also in WebKit); Media & Text's text lined up with the page title on a computer and a phone, its text first on a phone when the picture is on the right;
-  the Site Hardening plugin's refusals; the old addresses' redirects; the Editing Help
-  guide for the admin and the dev Editor (its panel first on the Dashboard, and on the Editor's first screen, headings and accessibility, the
-  site's templates, sections and link example, and every editor label it names found in the real
-  editor, on a draft page of its own); then, last, a check that the PHP debug
+  the old addresses' redirects; the tests of DTS's plugins, each in its `plugins/<plugin>/`
+  folder and run only where the site installs the plugin (for example Song List's page and admin
+  form, Site Hardening's refusals, and the Editing Help guide for the admin and the dev Editor);
+  then, last, a check that the PHP debug
   log still holds nothing from the site's own code and no error after everything (`tests/scenario/generic/final-debug-log.sh`). If the site does not
-  answer, the run fails; it is never skipped.
-  Before a commit that touches the site, the theme or a plugin, Claude runs `bin/check` and the
-  browser tests of the part changed (their spec files, in the Playwright container as `bin/test`
-  runs them), plus any scenario check the change touches; the full `bin/test` runs on GitHub for
-  every pull request (the required `dev-site` job), and Claude runs it locally only for a change
-  that reaches across the site (the user, 2026-11-17: a small code change took about 15 minutes
-  from ready to live, the full tests running three times). Every test runs even after a failure;
-  exit status 1 if any failed.
-- Dev site: http://localhost:10102 (admin `/wp-admin`); mail inbox: http://localhost:10103.
+  answer, the run fails; it is never skipped. The full `bin/test` runs on GitHub for every pull
+  request (the required `dev-site` job); which tests a site runs locally before a commit is the
+  site's own rule. Every test runs even after a failure; exit status 1 if any failed.
+- Dev site: `http://localhost:<DEV_SITE_PORT>` (admin `/wp-admin`); mail inbox:
+  `http://localhost:<DEV_MAIL_UI_PORT>`.
 - The dev site's recipe is two files: `compose.dev.yaml`, the same for every
   site, and `compose.site.yaml`, the site's own name and mounts (its theme, its own plugins and
   the tools' dev-only must-use plugins, by their place on this computer), written from `site.json` by
@@ -118,8 +117,8 @@ the other site's `SITE_DIR`. `bin/check` always checks this repository; `bin/dep
 - `bin/check`: every check of the site's code, in pinned containers (only Docker and `jq` on the
   host; it stops at once if `jq` is missing), in three parts. Runs every check
   even after a failure; exit status 1 if any failed. The review gate starts with it. The tool
-  containers see only the files their step needs, never `.env`, `db/`, `backups/` or
-  `wordpress/`; `composer.lock` is read-only to them.
+  containers see only the files their step needs, never `.env` or the site's other files, such
+  as its backups or an exported old site; `composer.lock` is read-only to them.
   - **The site's checks:** Composer install from `composer.lock`, validation and security audit;
     the site's downloaded plugins (`site-packages/`: lock file, audit, each download from its one
     trusted source: WordPress.org's plugins from `downloads.wordpress.org`, DTS's as GitHub's
@@ -128,7 +127,7 @@ the other site's `SITE_DIR`. `bin/check` always checks this repository; `bin/dep
     PHPStan at level max with the WordPress 7.1 stubs (`phpstan.neon.dist`), both over `themes/`
     and `plugins/` (each plugin with its own PHPCS ruleset); the plugins and the tools (`bin/`,
     `tools/`, the workflows, the shared compose file, settings example and dev-only must-use
-    plugins) naming nothing of this site (`site.json`'s `namesSharedCodeMustNotUse`; each site
+    plugins) naming nothing of the site (`site.json`'s `namesSharedCodeMustNotUse`; each site
     checks the tools it uses, so no list of sites' names is kept with the tools), and each plugin
     declaring `Update URI: false`; `site.json` following the rules in `tools/site-settings.jq` (a
     missing or unknown field, or a wrong kind of value, fails and is named); the theme's
@@ -176,8 +175,9 @@ the other site's `SITE_DIR`. `bin/check` always checks this repository; `bin/dep
     `bin/deploy` in a throwaway Git repository against stand-ins for GitHub, the servers, the
     Composer build and WordPress.org's checksums), the design-token
     check (`tests/tools/theme-tokens/`), the dev-site guard
-    with a stand-in for docker (`tests/tools/dev-site-guard/`) and the tools apart from a
-    stand-in site (`tests/tools/paths/`); the browser tests' types without a site's specs; ShellCheck on `bin/`, the scenario
+    with a stand-in for docker (`tests/tools/dev-site-guard/`), the tools apart from a
+    stand-in site (`tests/tools/paths/`) and the tests left out with and without a contact form
+    (`tests/tools/left-out-tests/`); the browser tests' types without a site's specs; ShellCheck on `bin/`, the scenario
     checks and the tools' tests.
 - GitHub runs `bin/check` and the dev site's tests on every pull request, weekly and by the "Run
   workflow" button (`.github/workflows/check.yml`); a pull request merges only when both pass and
@@ -220,7 +220,7 @@ the other site's `SITE_DIR`. `bin/check` always checks this repository; `bin/dep
   and its pull requests and open issues, nothing more.
 - `bin/deploy staging|live [--commit <commit>] [--allow-lower <plugin>]... [--ssh-config <file>]`
   (handbook chapter 2), run by the user from this computer, the way every
-  change reaches staging and live since 2026-11-22 (`docs/ROUTINES.md`, "Deploying"). It
+  change reaches staging and live (the site's `docs/ROUTINES.md`, "Deploying"). It
   refuses unless the working copy is clean, the commit is on GitHub's `main`
   and its required checks (`check / check`, `check / dev-site`: the shared workflow's two jobs as
   GitHub names them when the site's `check.yml` calls it) passed on it or on its merged pull request's last
@@ -255,7 +255,9 @@ the other site's `SITE_DIR`. `bin/check` always checks this repository; `bin/dep
   stops without writing the note; then it writes the note, and names any folder that was empty
   there (to activate by hand). Then the page check
   (`bin/site-check`; failing, it fails the deploy and names the way back, `--commit` with the
-  commit the place ran before), given a place's password login from `.env`
+  commit the place ran before; on a first deploy, which has no way back and whose page check fails
+  until the theme is active, it says so and names what comes next: activate the theme and the
+  plugins named as new, then run `bin/deploy` again), given a place's password login from `.env`
   (`<PLACE>_CHECK_USER`, `<PLACE>_CHECK_PASSWORD`, read by exact name), and the PHP log's lines
   added since before the copy (read through the read-only `php-log` folder; shown, not failing).
   One deploy of a site at a time on the computer (a `flock` lock in its temporary folder). The
@@ -286,7 +288,7 @@ the other site's `SITE_DIR`. `bin/check` always checks this repository; `bin/dep
   pinned Playwright container with its own config (`tests/e2e/accessibility-scan.config.ts`,
   `tests/e2e/accessibility-scan/`; `bin/test` never runs it): no axe error at WCAG 2.2 AA (the
   tests' own `WCAG_TAGS`) and no image without alt text. Run against live in the monthly check
-  (`docs/ROUTINES.md`, step 13), since the content edited there is never tested otherwise; staging
+  (the site's `docs/ROUTINES.md`), since the content edited there is never tested otherwise; staging
   through `SITE_CHECK_USER` and `SITE_CHECK_PASSWORD`. Its test against the dev site is the
   scenario check `dev-accessibility-scan.sh` (a published probe page with an image without alt
   text must fail it).
@@ -318,7 +320,7 @@ the other site's `SITE_DIR`. `bin/check` always checks this repository; `bin/dep
   `bin/plugin-check --tag v<version>` also checks a tag names the header's version: run before
   tagging, since a pushed tag can be removed only by switching its ruleset off; the workflow
   runs it on each tag as well. Whether the plugin names nothing of a site is checked by each
-  site that installs it (`bin/dev-site`, below), against its own `site.json`, so no list of
+  site that installs it (`bin/dev-site`, above), against its own `site.json`, so no list of
   sites' names is kept in a public repository.
 - `bin/tools-pin`: in a DTS plugin's repository (its
   `composer.json` of type `wordpress-plugin`) writes its `check.yml` from
@@ -342,11 +344,4 @@ the other site's `SITE_DIR`. `bin/check` always checks this repository; `bin/dep
   refuses rather than guess. The self-check tests it with the tools apart from a stand-in site
   (`tests/tools/paths/`); what no check catches is that variable left over in a shell from another
   project's Composer run, which points the tools at that project.
-- `plugins/site-hardening/`: the security headers (Content-Security-Policy and the others,
-  `docs/SITE_CHECKLIST.md` 3.2), XML-RPC refused, Application Passwords off, no version
-  comments, no WordPress version in pages and feeds (0.3.0, handbook 12, 3.6) and no PHP version
-  header, HSTS for a year on HTTPS requests only and
-  unfiltered HTML for Administrators only (handbook 12, 3.1 and 4.10), in a generic plugin that names nothing of this site, with its own prefix
-  `sitehardening` and `phpcs.xml.dist`. It deploys like Song List. The policy's outside sources
-  are this site's setting, added in the child theme's `functions.php`, each with its reason.
 

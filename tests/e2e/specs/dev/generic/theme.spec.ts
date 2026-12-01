@@ -5,7 +5,7 @@ import { answerOutsideServices, recordCspViolations, recordedCspViolations } fro
 import { SITE_SETTINGS } from '../helpers/site-settings';
 import { TEST_PATHS } from '../helpers/test-pages';
 
-// Protects the child theme on the dev site (plan step 4c): every test page loads through the
+// Protects the child theme on the dev site: every test page loads through the
 // child theme, carries the security headers, causes no Content-Security-Policy violation and
 // has no accessibility errors (docs/SITE_CHECKLIST.md 3.2, 6.7, 7.1).
 // WordPress marks the active child theme on <body> (wp-child-theme-<folder>), the folder that

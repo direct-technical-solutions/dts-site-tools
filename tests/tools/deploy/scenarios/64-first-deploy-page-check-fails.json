@@ -1,0 +1,11 @@
+{
+  "description": "A first deploy (no note yet) whose page check fails, as it does until the theme is active: the deploy fails, says this is expected, names the folders new there and what comes next, and names no way back.",
+  "place": "staging",
+  "checks": { "{B}": [["check / check", "success"], ["check / dev-site", "success"]] },
+  "serverPluginVersion": { "example-staging": "" },
+  "pageCheckFails": true,
+  "expectStatus": 1,
+  "expectOutputNaming": ["no note yet", "new on staging: example-download", "FAILED after the copy, as a first deploy does until the theme is active", "then run bin/deploy staging again"],
+  "expectOutputLacking": ["the way back"],
+  "expectServerFiles": { "example-staging/deploy-note/deployed-commit": "{B}" }
+}

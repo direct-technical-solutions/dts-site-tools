@@ -1,4 +1,4 @@
-# Static analysis of the tools' own PHP, the dev site's must-use plugins (template plan T20), at
+# Static analysis of the tools' own PHP, the dev site's must-use plugins, at
 # the strictest level. Run by the tools' self-check (tests/tools/check-tools.sh), never by a site's
 # bin/check. Paths are relative to this file.
 includes:

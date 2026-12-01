@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Scenario (dev site): Contact Form 7's own checker accepts the contact form's mail addresses (plan
-# step 5e). The dev site replaces the sender when sending, so a sending test cannot show this; an
+# Scenario (dev site): Contact Form 7's own checker accepts the contact form's mail addresses. The
+# dev site replaces the sender when sending, so a sending test cannot show this; an
 # invalid address once reached staging that way.
 set -Eeuo pipefail
 # shellcheck source=tests/scenario/lib.sh

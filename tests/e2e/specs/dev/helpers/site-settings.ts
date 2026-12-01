@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 
-// The site's facts the specs need from site.json (template plan T7), which bin/test mounts and
+// The site's facts the specs need from site.json, which bin/test mounts and
 // names in SITE_SETTINGS: the child theme's folder and the test pages. Read once, when a spec
 // first imports this file; a missing or broken field fails at once, naming the file, so no test
 // runs against a site it cannot name.

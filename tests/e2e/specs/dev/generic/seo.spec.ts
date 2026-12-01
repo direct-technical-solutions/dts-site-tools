@@ -1,7 +1,7 @@
 import { expect, test, type APIRequestContext } from '@playwright/test';
 import { TEST_PATHS } from '../helpers/test-pages';
 
-// Protects what Yoast SEO is set to do on the dev site (plan step 6, D25): every page asks search
+// Protects what Yoast SEO is set to do on the dev site: every page asks search
 // engines not to index it, as every copy but live must (docs/SITE_CHECKLIST.md 9.5), so it names
 // no canonical address, while Yoast's own address for it (og:url) is its own; and author archives
 // cannot be used to learn the admin's login name (4.5). Yoast writes the canonical link only on

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploys the site's code to live or staging (template plan 1.4, T11; handbook chapter 2), run by
+# Deploys the site's code to live or staging (handbook chapter 2), run by
 # the user on the user's computer:
 #
 #   bin/deploy staging|live [--commit <commit>] [--allow-lower <plugin>]... [--ssh-config <file>]
@@ -20,7 +20,7 @@
 # unless --allow-lower names it.
 #
 # What it shows comes straight from git and rsync, as they print it, never counted or reworded by
-# this script (template plan T23, T24), in sections, each a header with its time and source and
+# this script, in sections, each a header with its time and source and
 # the lines under it indented: what goes out (the tested commit, the commit the server runs, the
 # commits arriving); the downloaded plugins (whether their pins changed since the server's commit,
 # from the two commits' composer.lock, and every file checked); what rsync will change, before
@@ -68,8 +68,8 @@ source "$TOOLS_DIR/tools/versions.sh"
 
 # The check runs that must pass before code reaches a server: the two jobs of the shared
 # site-check.yml, which GitHub names "<caller's job> / <called job>" since the site's check.yml
-# (written by bin/tools-pin) calls it from its job "check" (seen in the first site's run, template
-# plan 2.1d). The same for every site. A commit tested before a site called the shared workflow
+# (written by bin/tools-pin) calls it from its job "check" (seen in the first site's run). The same
+# for every site. A commit tested before a site called the shared workflow
 # has only the old names ("check", "dev-site") and is refused until its checks run again.
 readonly REQUIRED_CHECKS=("check / check" "check / dev-site")
 readonly MAIN_BRANCH="main"
@@ -90,7 +90,7 @@ readonly PLACES=(staging live)
 # has, --checksum compares by content rather than by size and time. File times are not copied
 # (no -t): git archive dates every file with its commit, so with -t every new commit would list
 # every file as changed by date alone; without it a file with the same content is neither sent,
-# listed nor touched (proven on the deploy test's server, template plan 2.1e part 1). A copied
+# listed nor touched (proven on the deploy test's server). A copied
 # file's line then shows "T": its time becomes the time of the copy. Permissions are left to the
 # server's own setting for the key's folders, so a change to a file's mode alone is not copied.
 # Each line is printed by rsync's --out-format (mirror_folder), which names the folder's path.
@@ -136,7 +136,7 @@ GITHUB_REPOSITORY_NAME=""
 DEPLOY_COMMIT=""
 WORK_DIR=""
 
-# Output (template plan T24): a section's header carries the time and the source of what is
+# Output: a section's header carries the time and the source of what is
 # under it; its lines are indented and carry no time, so what belongs together reads together.
 # log, flush left with the time, is for what stands apart: a refusal, an interruption.
 log() { printf '%s %s\n' "$(date +%H:%M:%S)" "$*" >&2; }
@@ -457,7 +457,7 @@ require_known_allowed_lower() {
 
 # Composer in its pinned container, on the exported commit's site-packages/ alone, as bin/dev-site
 # builds it: composer.json and composer.lock read-only, so the build follows the pins exactly;
-# COMPOSER_AUTH passed on only when set, as bin/dev-site does (GitHub's API limit, template plan T25).
+# COMPOSER_AUTH passed on only when set, as bin/dev-site does (GitHub's API limit).
 build_downloaded_plugins() {
   ((${#RELEASE_DOWNLOADED_PLUGINS[@]} > 0)) || return 0
   local packages="$RELEASE_DIR/site-packages"
@@ -486,7 +486,7 @@ verify_downloaded_plugins() {
 
 # A DTS plugin: the lock file's commit, already held to its repository's address on GitHub
 # (load_release_contents), and the download's header naming the pinned version. GitHub publishes
-# no checksums for its archives (template plan T25), so the line names what the proof rests on.
+# no checksums for its archives, so the line names what the proof rests on.
 verify_dts_plugin() {
   local plugin_slug="$1" version commit problem
   version="$(site_packages_pinned_version "$(release_lock_file)" "$plugin_slug")"
@@ -518,7 +518,7 @@ verify_wordpress_org_plugins() {
 }
 
 # A changed or added file refuses the deploy: that is how a stranger's code would arrive. A file
-# WordPress.org lists but the download lacks is only shown (template plan 1.5b): it adds no one's
+# WordPress.org lists but the download lacks is only shown: it adds no one's
 # code, WP-CLI's check on the dev site accepts it too, and some releases list files their zip
 # leaves out (Simple History's planning notes).
 report_checksum_problems() {
@@ -544,8 +544,8 @@ copy_targets() {
   printf '%s\t%s\tthemes/%s\n' "$RELEASE_DIR/themes/$RELEASE_THEME" "$RELEASE_THEME" "$RELEASE_THEME"
 }
 
-# Each folder must exist on the server for this place's key (set up by hand, template plan
-# 1.4e); an empty one is new there.
+# Each folder must exist on the server for this place's key (set up by hand); an empty one is new
+# there.
 check_server_folders() {
   local source_dir folder _folder_path listing
   while IFS=$'\t' read -r source_dir folder _folder_path; do
@@ -589,8 +589,9 @@ show_new_folders() {
 
 # The copy of one folder, made exactly the commit's; extra options (--dry-run) come first. rsync
 # writes each line itself, the folder's path in its format, so the list names every file by its
-# path under wp-content/ and the script translates nothing (template plan T24, proven in
-# findings/step-2.1e-6-out-format-proof.md). The path holds no "%": site.json allows only
+# path under wp-content/ and the script translates nothing (proven on the deploy test's
+# server: the dry run and the real run print the same lines). The path holds no "%": site.json
+# allows only
 # lower-case letters, digits and dashes in the theme's and the site's plugins' names, and
 # Composer none in a package's.
 mirror_folder() {
@@ -800,7 +801,7 @@ read_php_log() {
 }
 
 # Every check that can refuse, so "yes" is asked only for a deploy that can be carried out; the
-# first two sections of what it shows (template plan T24).
+# first two sections of what it shows.
 prepare_deploy() {
   section "What goes out (git, GitHub)"
   require_clean_working_copy
@@ -870,17 +871,30 @@ read_php_log_after() {
   fi
 }
 
-# After the copy and the note: the page check, then the PHP log. A failing page check fails the
-# deploy, naming the way back; the code is on the place either way.
+# After the copy and the note: the page check, then the PHP log. Either failing fails the deploy,
+# naming the way back; the code is on the place either way. A first deploy (no note before) has
+# no way back, and its page check always fails until the theme is activated by hand.
 check_after_copy() {
-  local failures=0
-  run_page_check || failures=1
-  show_new_php_log_lines || failures=1
+  local has_page_check_failed=false has_php_log_failed=false
+  run_page_check || has_page_check_failed=true
+  show_new_php_log_lines || has_php_log_failed=true
   report_new_folders
-  ((failures == 0)) && return 0
-  log "FAILED after the copy: ${DEPLOY_COMMIT:0:7} is on $PLACE, but the page check or the PHP log failed (above)"
+  [[ "$has_page_check_failed" == false && "$has_php_log_failed" == false ]] && return 0
+  if [[ -z "$PREVIOUS_COMMIT" && "$has_page_check_failed" == true ]]; then
+    explain_first_deploy
+  else
+    log "FAILED after the copy: ${DEPLOY_COMMIT:0:7} is on $PLACE, but the page check or the PHP log failed (above)"
+  fi
   [[ -z "$PREVIOUS_COMMIT" ]] || log "the way back: bin/deploy $PLACE --commit ${PREVIOUS_COMMIT:0:7}; then fix it in a pull request"
   exit 1
+}
+
+# A copy activates nothing, and the page check needs the site's child theme active, so a first
+# deploy's page check fails until the user activates the theme and the new plugins on the place.
+# Still a failure (exit status 1): the place is not checked until the next run passes.
+explain_first_deploy() {
+  log "FAILED after the copy, as a first deploy does until the theme is active: ${DEPLOY_COMMIT:0:7} is on $PLACE, but a copy activates nothing, and the page check needs the child theme active"
+  log "next: on $PLACE, activate the theme and each plugin named as new above, then run bin/deploy $PLACE again"
 }
 
 main() {

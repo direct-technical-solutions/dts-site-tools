@@ -1,2 +1,0 @@
-Only this file's name matters: the contact form's text under its name from before tools 0.8.0,
-which bin/dev-site refuses (site_packages_old_form_files_problem).

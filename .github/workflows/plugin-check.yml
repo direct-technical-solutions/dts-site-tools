@@ -1,13 +1,13 @@
 # A DTS plugin's checks, called by the plugin's own check.yml (written by bin/tools-pin from
-# tools/plugin-workflows/check.yml, pinned to this repository's commit; template plan T25, T26):
+# tools/plugin-workflows/check.yml, pinned to this repository's commit):
 # every check bin/plugin-check runs, with the tag compared to the plugin's version on a tag run.
 #
 # A called workflow runs as the plugin's repository and checks out its commit, never this
-# repository's, and does not know its own commit (findings of template plan 2.1b-1). So the job
-# first installs the tools the plugin's composer.lock records, with Composer in its pinned
-# container: the same command a fresh clone runs (README.md); the self-check holds every copy of it
-# to tools/versions.sh's Composer image. bin/plugin-check keeps the two pins, this workflow's
-# commit and the lock's, equal.
+# repository's, and does not know its own commit (found in a trial with throwaway repositories).
+# So the job first installs the tools the plugin's composer.lock records, with Composer in its
+# pinned container: the same command a fresh clone runs (README.md); the self-check holds every
+# copy of it to tools/versions.sh's Composer image. bin/plugin-check keeps the two pins, this
+# workflow's commit and the lock's, equal.
 name: plugin-check
 
 on:

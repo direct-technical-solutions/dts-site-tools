@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// The accessibility scan of bin/accessibility-scan (handbook chapter 12, 7.1 and 7.4; template plan
-// 1.5d-3), apart from the tests: bin/test never runs it. It scans a real site's published pages,
+// The accessibility scan of bin/accessibility-scan (handbook chapter 12, 7.1 and 7.4), apart from
+// the tests: bin/test never runs it. It scans a real site's published pages,
 // the ones bin/site-check found answering, so the content people edit on live is held to the same
 // rules as the dev site's test pages.
 const pages = process.env.SCAN_PAGES;

@@ -25,7 +25,7 @@ permissions:
   contents: read
 
 # A newer push to a pull request makes its older run pointless. Runs on main and on tags are not
-# cancelled, so each one reports in full.
+# canceled, so each one reports in full.
 concurrency:
   group: check-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}

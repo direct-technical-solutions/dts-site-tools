@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { ADMIN_STORAGE_STATE } from '../../helpers/admin-session';
 
-// Protects the Song List plugin (plan step 5a): the block shows songs sorted and escaped, the
+// Protects the Song List plugin: the block shows songs sorted and escaped, the
 // editor offers the block, and the admin form saves an artist only with a valid nonce. The
 // sample songs are bin/dev-site's TEST_SONGS. The page's accessibility and security policy are
 // checked with every other page in theme.spec.ts.

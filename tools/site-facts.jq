@@ -1,4 +1,4 @@
-# The rules for a theme's site-facts.json (template plan 2.4b-2, T31): the site's facts that the
+# The rules for a theme's site-facts.json: the site's facts that the
 # shared theme code reads (its old addresses, its organization's types, the towns it serves, the
 # outside sources its pages need), each field's type, whether it is required, and for text the
 # form it must have. Checked by the same engine as site.json (rules_problems_at in

@@ -1,15 +1,15 @@
 import { expect, test, type Page } from '@playwright/test';
 import { EXAMPLE_PATHS, TEST_PATHS, pagesUsing } from '../helpers/test-pages';
 
-// Protects the theme's video script (assets/js/video-pause.js, plan D29): only one YouTube player
+// Protects the theme's video script (assets/js/video-pause.js): only one YouTube player
 // plays at a time (the user found a carousel's first video still playing after moving on). A
 // player moved out of its carousel's view is paused, scrolling the page never pauses one, and
 // clicking into one pauses the others. The script loads only
 // where there is a video, and each player's address carries YouTube's switch for commands. Since the
-// click-to-load videos (plan 9v), each player is created when the visitor plays its video, so the
+// click-to-load videos, each player is created when the visitor plays its video, so the
 // tests start the videos that way, by clicking their pictures.
 //
-// Checked on every page with a YouTube video (template plan T10). Each arrangement a test needs
+// Checked on every page with a YouTube video. Each arrangement a test needs
 // (two videos, a video in a carousel, a video outside one) is checked wherever a page has it and
 // required on the example page, which has them all. Players are told apart by their video's ID,
 // as stand-in videos can share a title.

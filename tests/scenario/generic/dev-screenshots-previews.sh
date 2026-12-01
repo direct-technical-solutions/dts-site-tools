@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Scenario (dev site): bin/screenshots shows a site's real pages as previews (plan D29). With two
+# Scenario (dev site): bin/screenshots shows a site's real pages as previews. With two
 # neutral fixture pages and a photo (fixtures/screenshots/): both previews are created, with the
 # photo's address filled in; a second run creates neither the pages nor the photo again; an unsafe
 # page name is refused. The fixture's pages and photo are removed afterwards. Two pages, because

@@ -4,13 +4,13 @@ import { WCAG_TAGS } from '../helpers/accessibility';
 import { MENU_PAGES, TEST_PATHS } from '../helpers/test-pages';
 import { CLOSE_MENU_BUTTON, OPEN_MENU_BUTTON, OPEN_MENU_PANEL, PHONE, TAP_BELOW_PANEL, expectTapOnPlainPageClosesMenu, openPhoneMenu, unreachableLinks } from './hamburger-menu';
 
-// Protects the sticky header and the menu (plan D29): the header stays at the top while the page
+// Protects the sticky header and the menu: the header stays at the top while the page
 // scrolls, a link reached with the keyboard is never hidden under it (WCAG 2.2, 2.4.11), the menu
 // marks the page being shown, the header is slimmer on phones, a page that ends with a panel has
 // the same space before the footer as a page that ends with text, and the hamburger menu on a
-// phone opens over the whole window with the header still frosted (plan 9t). The header is on
-// every page, so its behaviour is checked on the front page, which every site has; the menu's mark
-// on every page in it, and the space before the footer across every page (template plan T10).
+// phone opens over the whole window with the header still frosted. The header is on
+// every page, so its behavior is checked on the front page, which every site has; the menu's mark
+// on every page in it, and the space before the footer across every page.
 const HEADER = 'header.wp-block-template-part';
 const FRONT_PAGE = '/';
 const MAXIMUM_TABS = 40;
@@ -99,11 +99,11 @@ test('the header is slimmer on a phone than on a computer', async ({ page }) => 
 	expect(phone, 'the header\'s height on a phone').toBeLessThan(desktop);
 });
 
-// The hamburger menu on a phone (plan 9t). A backdrop-filter on the header once made it the frame
+// The hamburger menu on a phone. A backdrop-filter on the header once made it the frame
 // of WordPress's fixed menu panel, so the open panel was trapped in the header strip. Now the panel
 // drops down from under the header at the right, only as tall and as wide as its links, with the
 // page visible below and beside it (the user's choice): the close button takes the menu button's place, every link is the element the
-// browser finds at its own centre (so a tap reaches it), and the close button, Escape and a tap on
+// browser finds at its own center (so a tap reaches it), and the close button, Escape and a tap on
 // the page below each close it.
 test('the hamburger menu drops down under the header on a phone, every link reachable', async ({ page }) => {
 	const panel = await openPhoneMenu(page);
@@ -147,8 +147,8 @@ for (const [way, close] of [
 	});
 }
 
-// A tap on plain page content beside the panel closes it (the theme's menu-close-outside.js, plan
-// 9t-5); the same test in WebKit, Safari's engine, is hamburger-menu-webkit.spec.ts.
+// A tap on plain page content beside the panel closes it (the theme's menu-close-outside.js); the
+// same test in WebKit, Safari's engine, is hamburger-menu-webkit.spec.ts.
 test.describe('with a touch screen', () => {
 	test.use({ hasTouch: true });
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Tests how bin/check finds the site's own plugins (site_plugins_mount_arguments and
-# site_plugin_folders in tools/site-settings.sh, template plan 2.2c), run by the tools' self-check
+# site_plugin_folders in tools/site-settings.sh), run by the tools' self-check
 # every time, on stand-in sites: one without plugins/ (all its plugins downloaded), one with an
 # empty plugins/, one with two plugins and a file beside them. A site without the folder must get
 # no mount, since Docker would create it owned by root, and no plugin folders, since the names

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Writes the workflows that call the tools' shared workflows from the tools' templates, pinned to
-# the commit of the tools release the repository's composer.lock installs (template plan T18, T22,
-# T26): in a site's repository its .github/workflows/check.yml, versions.yml and plugin-updates.yml
+# the commit of the tools release the repository's composer.lock installs: in a site's repository
+# its .github/workflows/check.yml, versions.yml and plugin-updates.yml
 # (tools/site-workflows/); in a DTS plugin's, whose composer.json is of type wordpress-plugin, its
 # check.yml (tools/plugin-workflows/).
 #

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The tools' self-check (template plan T20): every check of the tools themselves, as opposed to the
+# The tools' self-check: every check of the tools themselves, as opposed to the
 # site they work on. The tools' own tests (tests/tools/*), the checks' refusals tried on known bad
 # examples, the explanation of site.json's fields, the tools' PHP (the dev site's must-use plugins),
 # their scripts (ShellCheck), their browser tests' types, the shared workflows with the site's
@@ -56,7 +56,7 @@ readonly SITE_SETTINGS_BAD_EXPLANATIONS=(
   'explanation-missing-field.md|theme'
   'explanation-stale-field.md|logoFile'
 )
-# The same for a theme's site-facts.json (tests/tools/site-facts/, template plan 2.4b-2, T31):
+# The same for a theme's site-facts.json (tests/tools/site-facts/):
 # each example is the valid one with one mistake, which the refusal must name.
 readonly SITE_FACTS_EXAMPLES_DIR="$TOOLS_DIR/tests/tools/site-facts"
 readonly SITE_FACTS_BAD_EXAMPLES=(
@@ -74,7 +74,7 @@ readonly SITE_FACTS_BAD_EXAMPLES=(
 # anything: each broken example must be refused naming what it breaks, each good one accepted.
 readonly DEV_SITE_EXAMPLES_DIR="$TOOLS_DIR/tests/tools/dev-site"
 # The commands only the tools repository uses, never installed into a site: bin/tools-update
-# updates the tools' own lock files, while a site gets tools updates through Dependabot (T18).
+# updates the tools' own lock files, while a site gets tools updates through Dependabot.
 readonly TOOLS_ONLY_COMMANDS=(tools-update)
 
 # The tools' PHP checkers: the installed checkers, their settings for the tools' own PHP
@@ -88,8 +88,8 @@ in_tools_php_check() {
 }
 
 # Every script in bin/ can be started by its name, as the documentation shows it. A script
-# committed without that permission still passes its tests, which start it with bash (bin/deploy
-# was, until template plan 1.4e).
+# committed without that permission still passes its tests, which start it with bash (as
+# bin/deploy once was).
 scripts_can_be_run() {
   local script missing=0
   for script in "$TOOLS_DIR"/bin/*; do
@@ -101,9 +101,9 @@ scripts_can_be_run() {
 }
 
 # Composer copies into a site's bin/ only the commands composer.json lists under "bin", so a
-# command left out exists here and is missing in every site (bin/tools-pin was, until template
-# plan 2.1d). Every script in bin/ is listed, apart from the tools repository's own commands, and
-# every listed command exists.
+# command left out exists here and is missing in every site (as bin/tools-pin once was). Every
+# script in bin/ is listed, apart from the tools repository's own commands, and every listed
+# command exists.
 commands_listed_for_composer() {
   local differences
   differences="$(diff <(find "$TOOLS_DIR/bin" -maxdepth 1 -type f -printf 'bin/%f\n' |
@@ -199,9 +199,8 @@ expect_explanation_difference() {
 # bin/dev-site's refusals, and the site packages' rules, tried on known examples
 # (tests/tools/dev-site/): an update that changes more than WordPress.org plugins (it may not merge
 # itself), a download from outside WordPress.org, a theme with no folder, a test page without its
-# content file, a plugin it cannot install, the contact form without its plugin, and the form's
-# files under their names from before tools 0.8.0 are each refused, naming what is wrong; the good
-# examples are accepted.
+# content file, a plugin it cannot install, and the contact form without its plugin or without
+# its mail file are each refused, naming what is wrong; the good examples are accepted.
 dev_site_refusals_refuse_bad_examples() {
   local failed=0
   site_folder_refusals_refuse_bad_examples || failed=1
@@ -239,15 +238,17 @@ site_package_refusals_refuse_bad_examples() {
     "$(site_packages_contact_form_problem "$examples/contact-form.txt" "$examples/lock-without-form-plugin.json")" || failed=1
   expect_acceptance "lock-with-form-plugin.json" \
     "$(site_packages_unsupported_plugins "$good")$(site_packages_contact_form_problem "$examples/contact-form.txt" "$good")$(site_packages_download_problems "$good")" || failed=1
-  expect_refusal "old-form-names/booking-form.txt" "config/booking-form.txt" \
-    "$(site_packages_old_form_files_problem "$examples/old-form-names")" || failed=1
-  expect_acceptance "the contact form's files under their own names" \
-    "$(site_packages_old_form_files_problem "$examples")" || failed=1
+  expect_refusal "contact-form.txt without its mail file" "config/contact-form-mail.json" \
+    "$(site_packages_contact_form_files_problem "$examples/contact-form.txt" \
+      "$examples/contact-form-mail.json" "$examples/contact-form-messages.json")" || failed=1
+  expect_acceptance "complete-form/, all three of the form's files" \
+    "$(site_packages_contact_form_files_problem "$examples/complete-form/contact-form.txt" \
+      "$examples/complete-form/contact-form-mail.json" "$examples/complete-form/contact-form-messages.json")" || failed=1
   dts_plugin_refusals_refuse_bad_examples || failed=1
   return "$failed"
 }
 
-# DTS's own plugins (template plan T25): only GitHub's archive of the release commit, from the
+# DTS's own plugins: only GitHub's archive of the release commit, from the
 # plugin's own repository in DTS's organization, at a pin its download's header agrees with, one
 # plugin per folder.
 dts_plugin_refusals_refuse_bad_examples() {
@@ -272,7 +273,7 @@ dts_plugin_refusals_refuse_bad_examples() {
 }
 
 # A downloaded DTS plugin is checked by the site against its own names, and for the header that
-# keeps WordPress.org from updating it (template plan T26): a release naming the site, matched
+# keeps WordPress.org from updating it: a release naming the site, matched
 # whatever its case, and one without the header are refused, naming the plugin; the plain one is
 # accepted.
 dts_shared_code_refusals_refuse_bad_examples() {
@@ -373,8 +374,8 @@ write_local_callers() {
   rm -r "$work/callers-$kind"
 }
 
-# The tools' own scripts: the commands, the scenario checks (in their groups' folders, template
-# plan 1.3a) and the tools' tests with their stand-in commands, which have no extension (1.3c).
+# The tools' own scripts: the commands, the scenario checks (in their groups' folders) and the
+# tools' tests with their stand-in commands, which have no extension.
 # -x follows each script's `source` of the tools' libraries; the tools' folder is the source path.
 shellcheck_tools_scripts() {
   local script scenario_scripts tool_test_scripts scripts=()
@@ -390,13 +391,13 @@ shellcheck_tools_scripts() {
 }
 
 # Each of the tools' tests on known situations, against stand-ins; nothing goes over the network.
-# The versions check's alerts (template plan 1.3c), the debug log rule on sample lines (1.5b), the
-# routines' and status sheet's checks (1.5c, 1.5d-4), the page check (1.4b), bin/deploy's checks
-# (1.4d), the design-token check (1.6b), the theme's
-# component checks (T30), the dev-site
-# guard, how the tools find the site with the tools apart (T19), the site's own plugins with or
-# without plugins/ (2.2c), and a DTS plugin's file rules and
-# bin/plugin-check's arguments (T26).
+# The versions check's alerts, the debug log rule on sample lines, the
+# routines' and status sheet's checks, the page check, bin/deploy's checks,
+# the design-token check, the theme's
+# component checks, the dev-site
+# guard, how the tools find the site with the tools apart, the site's own plugins with or
+# without plugins/, and a DTS plugin's file rules and
+# bin/plugin-check's arguments.
 tools_test() {
   bash "$TOOLS_DIR/tests/tools/$1/run.sh"
 }
@@ -404,8 +405,8 @@ tools_test() {
 run_dependency_checks() {
   run_check "Install the PHP checkers (composer.lock)" in_composer_of "$TOOLS_DIR" composer install --no-interaction --no-progress
   # --no-check-all: the checkers are required at exact versions on purpose, since a site's
-  # Composer ignores this lock file and only exact versions give every site the tested set
-  # (template plan T18); every other warning still fails under --strict.
+  # Composer ignores this lock file and only exact versions give every site the tested set;
+  # every other warning still fails under --strict.
   run_check "Composer validation" in_composer_of "$TOOLS_DIR" composer validate --strict --no-check-publish --no-check-all
   run_check "Composer security audit" in_composer_of "$TOOLS_DIR" composer audit --no-interaction
   run_check "npm security audit (browser tests)" npm_audit tests/e2e
@@ -441,6 +442,7 @@ run_tools_tests() {
   run_check "The dev-site guard on known examples" tools_test dev-site-guard
   run_check "The tools find the site with the tools apart" tools_test paths
   run_check "The site's own plugins found, with or without plugins/" tools_test site-plugins
+  run_check "The tests left out for a site, with and without a contact form" tools_test left-out-tests
   run_check "Each site's own downloaded plugins read (SITE_DIR)" tools_test site-packages-dir
   run_check "The workflows' pin on known examples" tools_test tools-pin
   run_check "The plugin checks' rules on known examples" tools_test plugin-check

@@ -69,7 +69,7 @@ function devsite_answer_turnstile( $preempted_response, array $request, string $
 add_filter( 'pre_http_request', 'devsite_answer_turnstile', 10, 3 );
 
 // YouTube's image server, answered with a neutral test picture (fixtures/video-picture.jpg), so the
-// theme's click-to-load videos (plan 9v) get their pictures without the network. One video ID
+// theme's click-to-load videos get their pictures without the network. One video ID
 // answers "not found", so the dark box shown without a picture is tested too.
 const DEVSITE_VIDEO_PICTURE_HOST    = 'i.ytimg.com';
 const DEVSITE_VIDEO_PICTURE_FIXTURE = __DIR__ . '/fixtures/video-picture.jpg';

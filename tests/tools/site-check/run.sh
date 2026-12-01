@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests the page check (bin/site-check, template plan 1.4b) on known situations, run by bin/check
+# Tests the page check (bin/site-check) on known situations, run by bin/check
 # every time: for each situation in scenarios/, its exit status, what its output names, and which
 # addresses it asked for. The real script runs, copied with the files it reads into a folder of its
 # own, whose site.json is the neutral valid example of the site.json checks (theme

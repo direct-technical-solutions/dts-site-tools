@@ -1,6 +1,6 @@
-# Lets Dependabot's weekly plugin update of a site merge itself once its checks pass (template plan
-# T9), called by the site's own plugin-updates.yml (written by bin/tools-pin from
-# tools/site-workflows/plugin-updates.yml; T17, T18): only a pull request opened by Dependabot into
+# Lets Dependabot's weekly plugin update of a site merge itself once its checks pass, called by the
+# site's own plugin-updates.yml (written by bin/tools-pin from
+# tools/site-workflows/plugin-updates.yml): only a pull request opened by Dependabot into
 # main that changes nothing but site-packages/, and in its lock file nothing but WordPress.org
 # plugins, whose files the dev site checks against WordPress.org's checksums. Anything else
 # (composer/installers, which runs code as Composer installs; any tool, the tools' own release

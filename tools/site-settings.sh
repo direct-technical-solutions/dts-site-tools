@@ -28,6 +28,11 @@ readonly SITE_SETTINGS_EXPLANATION="$TOOLS_DIR/tools/site-settings.md"
 readonly SITE_SETTINGS_RULES_DIR="$TOOLS_DIR/tools"
 # Written from site.json (write_site_compose_file); ignored by git, never edited by hand.
 readonly SITE_COMPOSE_FILE="$PROJECT_DIR/compose.site.yaml"
+# The contact form's three files: a site without contact-form.txt has no form (a DTS site may have
+# none), and one with it needs the other two (site_packages_contact_form_files_problem).
+readonly CONTACT_FORM_FILE="$PROJECT_DIR/config/contact-form.txt"
+readonly CONTACT_FORM_MAIL_FILE="$PROJECT_DIR/config/contact-form-mail.json"
+readonly CONTACT_FORM_MESSAGES_FILE="$PROJECT_DIR/config/contact-form-messages.json"
 # The components' example pages: neutral content showing each component,
 # which travels with the component tests; bin/dev-site builds one page per file, at the file's
 # name, outside the menu, and bin/check looks there for every component. The browser tests find

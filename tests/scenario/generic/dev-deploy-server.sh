@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Scenario: bin/deploy against a real throwaway server (template plan 1.4d-3), set up like the
+# Scenario: bin/deploy against a real throwaway server, set up like the
 # host: one account reached only by keys, each key forced into rsync's daemon mode with its own
 # folder settings (restrict,command="rsync --server --daemon --config=..."), a read-only log
 # folder showing only the site's log. The real rsync and ssh of this computer reach it; GitHub,
@@ -114,7 +114,7 @@ main() {
   write_ssh_settings
   wait_for_server
   # Without SITE_DIR: these are the deploy tool's own tests, against stand-in repositories, whatever
-  # site's dev site this run tests (template plan 1.6c-2).
+  # site's dev site this run tests.
   run_capturing env -u SITE_DIR REAL_SERVER_CONTAINER="$CONTAINER" REAL_SERVER_SSH_CONFIG="$WORK/ssh_config" \
     bash "$TOOLS_DIR/tests/tools/deploy/run.sh" --real-server
   assert_status 0 "bin/deploy's situations against the real server"

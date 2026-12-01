@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Scenario (dev site): the accessibility scan (bin/accessibility-scan, template plan 1.5d-3)
+# Scenario (dev site): the accessibility scan (bin/accessibility-scan)
 # against real WordPress. It passes on the dev site, having scanned every test page in site.json
 # at both widths; then, with a published probe page holding an image without alt text (a real
 # fault, as an editor could make one), it fails, naming that page. The probe is deleted however the

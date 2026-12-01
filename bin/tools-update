@@ -3,7 +3,7 @@
 # the new lock files: composer.lock (the PHP checkers every site gets) and the npm lock files of
 # tests/e2e, tools/css-lint and tools/js-check. A check never changes a lock file; this script is
 # the deliberate way to. Afterwards: run the self-check (tests/tools/check-tools.sh), review the
-# lock files' diff line by line (template plan T9), commit.
+# lock files' diff line by line, commit.
 #
 # Dependabot proposes most of these updates by itself; this script is for the ones it is told to
 # leave alone (.github/dependabot.yml): Playwright, whose package moves together with its image in
@@ -15,7 +15,7 @@
 # installed copy nobody commits. So it needs no site and reads no site.json (tools/paths.sh would
 # refuse here, rightly, since the tools' repository is not a site).
 #
-# Safeguards (rebuild plan 3d, 3e): Composer and npm each work in a temporary folder holding only
+# Safeguards: Composer and npm each work in a temporary folder holding only
 # copies of the manifest and its lock file, so the third-party code they run never sees the rest of
 # the repository; npm runs no install scripts and takes only releases at least NPM_COOLDOWN_DAYS
 # old, transitive ones included, the same wait Dependabot keeps.

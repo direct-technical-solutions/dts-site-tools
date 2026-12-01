@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 # Compares the dev site's pinned parent theme (tools/versions.sh) with the newest version on
-# WordPress.org (plan 8j), so the dev site's tests keep testing what staging and live will run.
+# WordPress.org, so the dev site's tests keep testing what staging and live will run.
 # The downloaded plugins are pinned with Composer (site-packages/) and raised by Dependabot, with
-# the same wait (template plan T8); the theme stays here because WordPress.org publishes no
+# the same wait; the theme stays here because WordPress.org publishes no
 # checksums for themes, so its pin holds a fingerprint taken by hand.
 #
-# It also watches Dependabot's plugin updates (template plan T9), which merge themselves once their
+# It also watches Dependabot's plugin updates, which merge themselves once their
 # checks pass: an update still open after STALE_UPDATE_DAYS is waiting for the user (its checks
 # failed, or it fell behind main), and a plugin release past the wait with no update proposed means
 # Dependabot has stopped proposing; each gets an issue, which GitHub emails to the owner.
 #
-# And it watches the packages of bin/deploy's test server (template plan 1.4d-4): Alpine keeps only
+# And it watches the packages of bin/deploy's test server: Alpine keeps only
 # each package's newest version, so the day it replaces a pinned one the test server cannot be
 # built; that gets an issue at once, with no wait (see test_server_issue_text).
 #
@@ -23,7 +23,7 @@
 #
 # A release is proposed only once it is PINS_COOLDOWN_DAYS old (default 7): a hijacked release is
 # usually found and pulled within days, the same wait Dependabot keeps here. Security fixes reach
-# staging and live through the host's own security updates regardless (8j).
+# staging and live through the host's own security updates regardless.
 set -Eeuo pipefail
 
 TOOLS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -68,7 +68,7 @@ log() { printf '%s [versions-check] %s\n' "$(date +%H:%M:%S)" "$*" >&2; }
 fail() { log "ERROR: $*"; exit 1; }
 
 # The alerts are about this repository's own plugins and Dependabot's pull requests for them, never
-# the starter's (template plan T28), whatever SITE_DIR the user's shell holds.
+# the starter's, whatever SITE_DIR the user's shell holds.
 unset SITE_DIR
 # shellcheck source=tools/site-packages.sh
 source "$TOOLS_DIR/tools/site-packages.sh"
@@ -219,7 +219,7 @@ waiting_update_text() {
 # A plugin whose newest release is past the wait and a week's Dependabot run, with no update open:
 # Dependabot has stopped proposing (its run failed, or WPackagist could not be reached). Only
 # WordPress.org's plugins: their releases are read from WordPress.org; DTS's own are released by
-# DTS, whose updates wait for the user anyway (template plan T9, T25).
+# DTS, whose updates wait for the user anyway.
 check_unproposed_plugins() {
   local is_acting="$1" plugin_slug
   if [[ -n "$(dependabot_plugin_updates)" ]]; then
@@ -330,7 +330,7 @@ test_server_issue_text() {
     "" \
     "So the test server cannot be built: the scenario check \`dev-deploy-server.sh\` fails, and with it the \`dev-site\` check on every pull request, until the pin is raised." \
     "" \
-    "**What to do:** raise it in a session with Claude, without the usual 7-day wait (template plan 1.4d-4): look at what changed in the new version, change the pin, and run \`dev-deploy-server.sh\`." \
+    "**What to do:** raise it in a session with Claude, without the usual 7-day wait: look at what changed in the new version, change the pin, and run \`dev-deploy-server.sh\`." \
     "" \
     "Opened by the weekly versions check (bin/versions-check, .github/workflows/versions.yml); closing this issue stops it being opened again."
 }

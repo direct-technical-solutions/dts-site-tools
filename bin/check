@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Runs every check the site's code must pass (plan step 3d, template plan T20): installing the PHP
+# Runs every check the site's code must pass: installing the PHP
 # checkers at the versions in composer.lock, Composer's own validation and its security audit, the
 # site's downloaded plugins, the WordPress Coding Standards (PHPCS), static analysis (PHPStan), the
-# CSS (Stylelint, D29), the theme's scripts, the browser tests' types, ShellCheck on the site's own
-# scripts, the workflows, the compose file, site.json (T7), the routines and the status sheet; then
+# CSS (Stylelint), the theme's scripts, the browser tests' types, ShellCheck on the site's own
+# scripts, the workflows, the compose file, site.json, the routines and the status sheet; then
 # the site's own checks (tests/checks/*.sh); and either, while the tools are the site's own, the
 # tools' self-check (tests/tools/check-tools.sh), or, once the site installs them through Composer,
 # that its workflows call the installed release (bin/tools-pin). The tools run in pinned containers; only Docker and jq
@@ -21,7 +21,7 @@ readonly CHECK_LOG_NAME="check"
 # shellcheck source=tools/check-lib.sh
 source "$TOOLS_DIR/tools/check-lib.sh"
 # Every check is of this repository, the starter's included (tests/checks/starter.sh), whatever
-# site SITE_DIR names for the dev site (template plan 1.6c).
+# site SITE_DIR names for the dev site.
 unset SITE_DIR
 # shellcheck source=tools/site-settings.sh
 source "$TOOLS_DIR/tools/site-settings.sh"
@@ -40,7 +40,7 @@ source "$TOOLS_DIR/tools/theme-tokens.sh"
 # shellcheck source=tools/theme-components.sh
 source "$TOOLS_DIR/tools/theme-components.sh"
 
-# A site's own checks (template plan T20): each file is loaded in name order after the checks
+# A site's own checks: each file is loaded in name order after the checks
 # below and calls run_check for each of its checks.
 readonly SITE_OWN_CHECKS_DIR="$PROJECT_DIR/tests/checks"
 
@@ -50,11 +50,11 @@ SITE_THEME_DIR=""
 SITE_LOCAL_PLUGINS=()
 
 # The tools are third-party code, so each container sees only the files its step needs: never
-# .env (local secrets), db/ or backups/ (the live site's data) or wordpress/. The container runs
-# as its root, which rootless Docker maps to the user's own account, so vendor/ on the host
-# belongs to the user.
+# .env (local secrets) or the site's other files, such as its backups or an exported old site.
+# The container runs as its root, which rootless Docker maps to the user's own account, so vendor/
+# on the host belongs to the user.
 
-# The site's downloaded plugins (site-packages/, template plan T8), all read-only: the lock file
+# The site's downloaded plugins (site-packages/), all read-only: the lock file
 # must match composer.json, and no installed version may have a known advisory. Exact versions
 # are deliberate for a site, so --no-check-all leaves out Composer's advice against them; the
 # lock check stays.
@@ -109,11 +109,11 @@ plugins_name_nothing_of_this_site() {
   shared_code_names_nothing_of_this_site "${plugin_folders[@]}"
 }
 
-# The tools, which every site shares (template plan 1.2g): the scripts, their helpers and checker
+# The tools, which every site shares: the scripts, their helpers and checker
 # configurations, the GitHub workflows, the dev site's shared recipe, settings example and must-use
 # plugins. Left out: outside code (the CSS linter's installed packages and lock file). Each site
 # checks the tools it uses against its own names, so no list of sites' names is kept in the
-# tools' public repository (template plan T20).
+# tools' public repository.
 tools_name_nothing_of_this_site() {
   shared_code_names_nothing_of_this_site "$TOOLS_DIR/bin" "$TOOLS_DIR/tools" "$PROJECT_DIR/.github" \
     "$TOOLS_DIR/compose.dev.yaml" "$TOOLS_DIR/.env.example" "$TOOLS_DIR/config/dev-mu-plugins"
@@ -121,7 +121,7 @@ tools_name_nothing_of_this_site() {
 
 # Every plugin's main file (plugins/<name>/<name>.php) declares "Update URI: false", or WordPress
 # would offer a WordPress.org plugin of the same name as an update and replace the site's code
-# with a stranger's (plan step 8b).
+# with a stranger's.
 plugins_never_updated_from_wordpress_org() {
   local plugin_folder main_file missing=0
   while IFS= read -r plugin_folder; do
@@ -139,7 +139,7 @@ require_lock_file() {
   exit 1
 }
 
-# site.json, the site's facts (template plan T7), against the rules in tools/site-settings.jq.
+# site.json, the site's facts, against the rules in tools/site-settings.jq.
 site_json_is_valid() {
   local problems shown="${SITE_SETTINGS_FILE#"$PROJECT_DIR"/}"
   [[ -f "$SITE_SETTINGS_FILE" ]] || {
@@ -156,7 +156,7 @@ site_json_is_valid() {
   return 1
 }
 
-# The theme's site-facts.json (template plan 2.4b-2, T31) against the rules in
+# The theme's site-facts.json against the rules in
 # tools/site-facts.jq. Required: the theme reads it on every page load, and without it a server
 # would quietly lose the site's redirects and the outside sources its pages need.
 site_facts_are_valid() {
@@ -178,8 +178,8 @@ site_facts_are_valid() {
 
 # Every plugin in site-packages/composer.lock is one the tools can install and downloads from its
 # one trusted source: a WordPress.org plugin from WordPress.org's own server (the addresses come
-# from WPackagist, a third party, template plan T8), a DTS plugin as GitHub's archive of its
-# release commit (T25); no two share a folder, and none is also one of the site's own plugins.
+# from WPackagist, a third party), a DTS plugin as GitHub's archive of its
+# release commit; no two share a folder, and none is also one of the site's own plugins.
 site_packages_downloads_trusted() {
   local problems
   problems="$(site_packages_unsupported_plugins "$SITE_PACKAGES_LOCK"; site_packages_download_problems "$SITE_PACKAGES_LOCK"
@@ -190,7 +190,7 @@ site_packages_downloads_trusted() {
   return 1
 }
 
-# The routines' two files in step (tools/routines.sh, template plan 1.5c): every link from
+# The routines' two files in step (tools/routines.sh): every link from
 # docs/ROUTINES.md to a site detail finds its heading in docs/SITE_SPECIFIC_ROUTINES.md, and every
 # heading there is linked, so a new site's blank copy cannot leave a detail unfilled unnoticed.
 routines_link_to_site_details() {
@@ -202,7 +202,7 @@ routines_link_to_site_details() {
   return 1
 }
 
-# The status sheet held to the site standard (tools/status-sheet.sh, template plan 1.5d-4): every
+# The status sheet held to the site standard (tools/status-sheet.sh): every
 # item of the blank answered, done or exception, every recorded exception it links there, and every
 # file it names still in the repository. A new site has no sheet until it starts one (the
 # handbook's chapter 7, step 6), which is said, not failed.
@@ -231,16 +231,15 @@ shellcheck_site_scripts() {
     "$SHELLCHECK_IMAGE" --severity=style -x --source-path=/src "${scripts[@]}"
 }
 
-# Type-checks the browser tests, the site's own among them, mounted where bin/test mounts them
-# (template plan T19).
+# Type-checks the browser tests, the site's own among them, mounted where bin/test mounts them.
 typescript_check() {
   local site_specs_mount
   mapfile -t site_specs_mount < <(site_browser_specs_mount_options)
   typescript_check_with "${site_specs_mount[@]}"
 }
 
-# Type-checks the theme's browser scripts (plan D29), then lints them with ESLint (template plan
-# 1.7), both with tools/js-check's own packages: typescript-eslint supports TypeScript only up to
+# Type-checks the theme's browser scripts, then lints them with ESLint, both with tools/js-check's
+# own packages: typescript-eslint supports TypeScript only up to
 # 6.0, the browser tests run 7. The checker's folder is writable for npm's node_modules (ignored by
 # git); the scripts are read-only and mounted outside it, as for the CSS linter.
 theme_scripts_check() {
@@ -300,7 +299,7 @@ theme_json_schema_matches_wordpress() {
   return 1
 }
 
-# Lints every CSS file of the themes and plugins (plan D29). The linter's folder is writable for
+# Lints every CSS file of the themes and plugins. The linter's folder is writable for
 # npm's node_modules (ignored by git); the code it checks is read-only and mounted outside it, so
 # Docker creates no mount folders inside tools/. An empty set passes, so a theme without
 # stylesheets is not an error. The site's own plugins only where it has a plugins/ folder.
@@ -377,7 +376,7 @@ run_analysis_and_file_checks() {
 }
 
 # The site's own checks (tests/checks/*.sh), each file loaded in name order; a folder without any
-# is no error. They see this script's functions and settings (template plan T20).
+# is no error. They see this script's functions and settings.
 run_site_own_checks() {
   local site_check_file
   for site_check_file in "$SITE_OWN_CHECKS_DIR"/*.sh; do
@@ -390,14 +389,14 @@ run_site_own_checks() {
 }
 
 # The tools' self-check, run here only while the tools are the site's own (this layout until the
-# site installs them through Composer, template plan T20): a site using installed tools does not
+# site installs them through Composer): a site using installed tools does not
 # re-test them on every change; their own repository does.
 run_tools_self_check_when_own() {
   [[ "$TOOLS_DIR" == "$PROJECT_DIR" ]] || return 0
   run_check "The tools' self-check (tests/tools/check-tools.sh)" bash "$TOOLS_DIR/tests/tools/check-tools.sh"
 }
 
-# The site's workflows call the tools release composer.lock installs (template plan T18, T22):
+# The site's workflows call the tools release composer.lock installs:
 # each caller is exactly what bin/tools-pin writes, so the workflows' commit and Composer's pin
 # cannot drift apart, and a hand edit is caught too. Fails on Dependabot's tools update until
 # bin/tools-pin has run on its branch.

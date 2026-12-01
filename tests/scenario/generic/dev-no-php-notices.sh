@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Scenario (dev site): visiting every page of the dev site leaves WordPress's debug log clean: no
-# PHP error, and no warning, notice or deprecation from the site's own code (plan step 4c,
-# docs/SITE_CHECKLIST.md 6.9; the rule in tests/scenario/debug-log.sh, template plan 1.5b). The
+# PHP error, and no warning, notice or deprecation from the site's own code (docs/SITE_CHECKLIST.md
+# 6.9; the rule in tests/scenario/debug-log.sh). The
 # pages are every published page WordPress lists, the login page and a missing page (the
 # theme's 404 template).
 set -Eeuo pipefail

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Shared helpers for the scenario checks (plan step 3e), which run against the dev site
+# Shared helpers for the scenario checks, which run against the dev site
 # (bin/dev-site). Sourced by each check, never run on its own.
 #
 # Plain bash instead of the bats test framework: bats would run in a container that needs the
@@ -11,7 +11,7 @@ readonly TOOLS_DIR
 # shellcheck source=tools/paths.sh
 source "$TOOLS_DIR/tools/paths.sh"
 # The site tested (SITE_DIR, from the user's environment as bin/test received it) and its
-# site.json, by the same rule as every tool (template plan T19): the debug log's own-code places
+# site.json, by the same rule as every tool: the debug log's own-code places
 # are the tested site's, so a notice from the starter's theme fails as this site's would.
 # shellcheck source=tools/site-settings.sh
 source "$TOOLS_DIR/tools/site-settings.sh"
@@ -60,7 +60,7 @@ readonly DEBUG_LOG="/var/www/html/wp-content/debug.log"
 source "$TOOLS_DIR/tests/scenario/debug-log.sh"
 
 # The debug log holds nothing from the site's own code and no fatal error; other people's notices,
-# warnings and deprecations are shown (the rule in tests/scenario/debug-log.sh, template plan 1.5b).
+# warnings and deprecations are shown (the rule in tests/scenario/debug-log.sh).
 expect_clean_debug_log() {
   local entries verdicts shown failing
   entries="$(dev_compose exec -T wordpress sh -c "[ -f '$DEBUG_LOG' ] && cat '$DEBUG_LOG' || true")"

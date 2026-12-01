@@ -2,7 +2,7 @@
 
 *In this file "the user" is the person Claude works with, and "Claude" is the assistant.*
 
-The blank status sheet for a new site (template plan 1.5d-4): every item of the DTS site
+The blank status sheet for a new site: every item of the DTS site
 standard (the handbook's chapter 12, H16, H75-H77), numbered as there, as of the handbook's
 commit `8a6d69c`. A new site copies it to `records/status.md` when it starts its status sheet
 (chapter 7's step 6) and answers every item: **done**, with how it was checked (an automated

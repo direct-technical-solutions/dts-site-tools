@@ -1,4 +1,4 @@
-# The throwaway server of bin/deploy's test (dev-deploy-server.sh, template plan 1.4d-3), set up
+# The throwaway server of bin/deploy's test (dev-deploy-server.sh), set up
 # like the host: one account, reached only by keys, each key forced into rsync's daemon mode with
 # its own folder settings, which the test copies in. The image and both packages are pinned in
 # tools/versions.sh and passed in as build arguments.

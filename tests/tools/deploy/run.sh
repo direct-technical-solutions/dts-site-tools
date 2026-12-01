@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests bin/deploy (template plan 1.4d-1, 1.4d-2) on known situations, run by bin/check every
+# Tests bin/deploy on known situations, run by bin/check every
 # time: for each situation in scenarios/, its exit status, what its output names, what it copied
 # where and in which order, and what the stand-in servers hold afterwards. The real script runs in
 # a throwaway Git repository of its own, with the files it reads, the neutral valid site.json
@@ -31,7 +31,8 @@
 # "{A}": the site's own folders on both servers hold exactly its files, dated long ago);
 # serverExtraFiles ({"<short name>/<folder>/<file>": text}, put there by hand);
 # phpLogExtraFile; noPageCheckLogin; lockHeld (another deploy holding the lock); pageCheckFails,
-# pageCheckAddsLogLines, logStartsAnew (played by the stand-in page check); pinnedInA ({slug:
+# pageCheckAddsLogLines, logStartsAnew, phpLogGoneAfterPageCheck (played by the stand-in page
+# check); pinnedInA ({slug:
 # version}, what commit A's composer.lock pins instead of example-download 1.1.0); dtsPluginInB
 # (commit B's lock also pins DTS's example-release v2.0.0 from its GitHub repository),
 # dtsDistCommit (its download another commit's archive), dtsHeaderVersion (the version its built
@@ -112,7 +113,7 @@ write_lock_file() {
 }
 
 # dtsPluginInB: commit B's lock also pins DTS's example-release at its tag, as Composer records a
-# release from its GitHub repository (template plan T25); dtsDistCommit makes the download another
+# release from its GitHub repository; dtsDistCommit makes the download another
 # commit's archive than the release's.
 add_dts_plugin_to_lock() {
   local repo="$1" scenario="$2" lock="$1/site-packages/composer.lock" dist_commit
@@ -381,7 +382,7 @@ run_deploy() {
   fi
   # The stand-in repository must be the site bin/deploy works on. COMPOSER_RUNTIME_BIN_DIR, set
   # when a site's bin/test runs through Composer's proxy, and SITE_DIR would name the real site
-  # instead (tools/paths.sh reads them first); found when a site's CI first ran this test (2.1d).
+  # instead (tools/paths.sh reads them first); found when a site's CI first ran this test.
   jq -r '.answer // "yes"' "$situation" |
     env -u GH_TOKEN -u GITHUB_TOKEN -u COMPOSER_RUNTIME_BIN_DIR -u SITE_DIR PATH="$search_path" FAKE_SERVICES_DIR="$work/services" TMPDIR="$work/tmp" \
       bash "$work/repo/bin/deploy" "$(jq -r '.place' "$situation")" "${options[@]}" >"$work/output.txt" 2>&1

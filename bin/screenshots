@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# A before/after check of the site's look with its real content, for restyling (plan D29). Local
+# A before/after check of the site's look with its real content, for restyling. Local
 # only, never a gate: exact pixel comparison holds within one container minutes apart, not across
 # machines or browser updates. It shows what changed and where; whether it looks right stays the
 # user's call.

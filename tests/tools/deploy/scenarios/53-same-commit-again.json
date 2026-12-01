@@ -6,6 +6,6 @@
   "serverHolds": "{B}",
   "serverPluginVersion": { "example-staging": "1.1.0" },
   "expectStatus": 0,
-  "expectOutputNaming": ["already runs", "pins unchanged since {B7}", "no file will change", "git agrees: no change to the site's own code since {B7}", "no file changed", "the copy matches the preview"],
+  "expectOutputNaming": ["already runs", "pins unchanged since {B7}", "no file will change", "git agrees: no change to the site's own code since {B7}", "no file changed", "the copy matches the preview", "all 1 page(s) passed", "every page passed"],
   "expectOutputLacking": ["disagree", " send ", "del. "]
 }

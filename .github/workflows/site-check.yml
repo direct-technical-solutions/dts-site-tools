@@ -1,14 +1,14 @@
 # A site's checks, called by the site's own check.yml (written by bin/tools-pin from
-# tools/site-workflows/check.yml, pinned to this repository's commit; template plan T17, T18): every
+# tools/site-workflows/check.yml, pinned to this repository's commit): every
 # static check (bin/check), and the dev site built from the site's repository alone and tested
 # (bin/dev-site, bin/test). The two jobs are the site's required checks.
 #
 # A called workflow runs as the site and checks out the site's commit, never this repository's,
-# and does not know its own commit (findings of template plan 2.1b-1). So each job first installs
-# the tools the site's composer.lock records, with Composer in its pinned container: the same
-# command a fresh clone of the site runs (README.md); the self-check holds every copy of it to
-# tools/versions.sh's Composer image. The two pins, this workflow's commit and the lock's, are kept
-# equal by bin/check (the site's workflows must be what bin/tools-pin writes).
+# and does not know its own commit (found in a trial with throwaway repositories). So each job
+# first installs the tools the site's composer.lock records, with Composer in its pinned
+# container: the same command a fresh clone of the site runs (README.md); the self-check holds
+# every copy of it to tools/versions.sh's Composer image. The two pins, this workflow's commit and
+# the lock's, are kept equal by bin/check (the site's workflows must be what bin/tools-pin writes).
 name: site-check
 
 on:
@@ -68,7 +68,7 @@ jobs:
       # No backup and no secrets needed: bin/dev-site creates a fresh .env with new random
       # secrets on this machine, which never leaves it. DTS's plugins arrive as GitHub's zips too,
       # so the run's read-only token is given to this step as well; bin/dev-site passes it to
-      # site-packages/'s Composer alone (template plan T25).
+      # site-packages/'s Composer alone.
       - name: Build the dev site (bin/dev-site)
         env:
           COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ github.token }}"}}'

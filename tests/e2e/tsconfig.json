@@ -1,5 +1,5 @@
 {
-  // Type checking for the browser tests (plan step 3e), run by bin/check; Playwright itself
+  // Type checking for the browser tests, run by bin/check; Playwright itself
   // runs the files without it. Strictness as in the global TypeScript standards.
   "compilerOptions": {
     "target": "ES2023",

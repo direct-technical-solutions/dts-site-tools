@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Scenario (dev site): the theme reads the site's facts from a site-facts.json (template plan
-# 2.4b-2, T31; Dtstheme_Site_Facts) and keeps the site working when it cannot: a missing file and
+# Scenario (dev site): the theme reads the site's facts from a site-facts.json (Dtstheme_Site_Facts)
+# and keeps the site working when it cannot: a missing file and
 # a broken one leave every fact at its default, a fact of the wrong shape leaves only that fact at
 # its default, and each writes a line to the PHP error log naming what was wrong, since WordPress's
 # own JSON reader is silent with WP_DEBUG off. Run through WordPress with the theme loaded, on
