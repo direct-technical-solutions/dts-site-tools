@@ -50,9 +50,9 @@ SITE_THEME_DIR=""
 SITE_LOCAL_PLUGINS=()
 
 # The tools are third-party code, so each container sees only the files its step needs: never
-# .env (local secrets), db/ or backups/ (the live site's data) or wordpress/. The container runs
-# as its root, which rootless Docker maps to the user's own account, so vendor/ on the host
-# belongs to the user.
+# .env (local secrets) or the site's other files, such as its backups or an exported old site.
+# The container runs as its root, which rootless Docker maps to the user's own account, so vendor/
+# on the host belongs to the user.
 
 # The site's downloaded plugins (site-packages/), all read-only: the lock file
 # must match composer.json, and no installed version may have a known advisory. Exact versions

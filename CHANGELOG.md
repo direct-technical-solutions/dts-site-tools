@@ -24,6 +24,8 @@ change how a site calls the tools.
   `tests/scenario/generic/dev-contact-form-settings.sh` is now
   `tests/scenario/contact-form/dev-contact-form-settings.sh`.
 - `bin/test`'s "Left out:" lines give each folder its own reason.
+- `docs/TOOLS.md` describes the tools for any site: the first site's ports, folders, plugins and
+  rules, which its own documents hold, are gone.
 - Four browser test titles say "centered" and "color", `dev-stylesheet-versions.sh` says
   "labeled" in its output, and the weekly versions check's test-server issue no longer cites a
   plan; the tools' comments no longer cite the first site's plan and use American spellings. A
