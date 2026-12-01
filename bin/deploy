@@ -871,17 +871,30 @@ read_php_log_after() {
   fi
 }
 
-# After the copy and the note: the page check, then the PHP log. A failing page check fails the
-# deploy, naming the way back; the code is on the place either way.
+# After the copy and the note: the page check, then the PHP log. Either failing fails the deploy,
+# naming the way back; the code is on the place either way. A first deploy (no note before) has
+# no way back, and its page check always fails until the theme is activated by hand.
 check_after_copy() {
-  local failures=0
-  run_page_check || failures=1
-  show_new_php_log_lines || failures=1
+  local has_page_check_failed=false has_php_log_failed=false
+  run_page_check || has_page_check_failed=true
+  show_new_php_log_lines || has_php_log_failed=true
   report_new_folders
-  ((failures == 0)) && return 0
-  log "FAILED after the copy: ${DEPLOY_COMMIT:0:7} is on $PLACE, but the page check or the PHP log failed (above)"
+  [[ "$has_page_check_failed" == false && "$has_php_log_failed" == false ]] && return 0
+  if [[ -z "$PREVIOUS_COMMIT" && "$has_page_check_failed" == true ]]; then
+    explain_first_deploy
+  else
+    log "FAILED after the copy: ${DEPLOY_COMMIT:0:7} is on $PLACE, but the page check or the PHP log failed (above)"
+  fi
   [[ -z "$PREVIOUS_COMMIT" ]] || log "the way back: bin/deploy $PLACE --commit ${PREVIOUS_COMMIT:0:7}; then fix it in a pull request"
   exit 1
+}
+
+# A copy activates nothing, and the page check needs the site's child theme active, so a first
+# deploy's page check fails until the user activates the theme and the new plugins on the place.
+# Still a failure (exit status 1): the place is not checked until the next run passes.
+explain_first_deploy() {
+  log "FAILED after the copy, as a first deploy does until the theme is active: ${DEPLOY_COMMIT:0:7} is on $PLACE, but a copy activates nothing, and the page check needs the child theme active"
+  log "next: on $PLACE, activate the theme and each plugin named as new above, then run bin/deploy $PLACE again"
 }
 
 main() {

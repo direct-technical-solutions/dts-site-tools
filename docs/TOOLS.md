@@ -255,7 +255,9 @@ and `bin/screenshots` refuse another site.
   stops without writing the note; then it writes the note, and names any folder that was empty
   there (to activate by hand). Then the page check
   (`bin/site-check`; failing, it fails the deploy and names the way back, `--commit` with the
-  commit the place ran before), given a place's password login from `.env`
+  commit the place ran before; on a first deploy, which has no way back and whose page check fails
+  until the theme is active, it says so and names what comes next: activate the theme and the
+  plugins named as new, then run `bin/deploy` again), given a place's password login from `.env`
   (`<PLACE>_CHECK_USER`, `<PLACE>_CHECK_PASSWORD`, read by exact name), and the PHP log's lines
   added since before the copy (read through the read-only `php-log` folder; shown, not failing).
   One deploy of a site at a time on the computer (a `flock` lock in its temporary folder). The

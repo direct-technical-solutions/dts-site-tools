@@ -18,6 +18,11 @@ change how a site calls the tools.
 
 ### Changed
 
+- A first deploy to a place (no note there yet) whose page check fails no longer ends with a bare
+  "FAILED after the copy": `bin/deploy` says the page check fails until the theme is active and
+  names what comes next (activate the theme and the plugins named as new, then run it again). It
+  still ends with exit status 1, since the place is not checked until that run passes. A PHP log
+  that cannot be read after the copy still gets the usual line.
 - The contact form's tests have their own folders, so a site without the form leaves them out:
   `tests/e2e/specs/dev/generic/contact-form.spec.ts` is now
   `tests/e2e/specs/dev/contact-form/contact-form.spec.ts`, and the scenario check

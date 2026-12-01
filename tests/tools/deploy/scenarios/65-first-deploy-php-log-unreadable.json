@@ -1,0 +1,9 @@
+{
+  "description": "A first deploy whose page check passes but whose PHP log cannot be read after the copy: the deploy fails with the usual line, not the first deploy's explanation, and names no way back, since there is none.",
+  "place": "staging",
+  "checks": { "{B}": [["check / check", "success"], ["check / dev-site", "success"]] },
+  "phpLogGoneAfterPageCheck": true,
+  "expectStatus": 1,
+  "expectOutputNaming": ["no note yet", "all 1 page(s) passed", "could not read staging's PHP log after the deploy", "FAILED after the copy"],
+  "expectOutputLacking": ["as a first deploy does", "the way back"]
+}

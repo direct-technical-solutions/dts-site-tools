@@ -31,7 +31,8 @@
 # "{A}": the site's own folders on both servers hold exactly its files, dated long ago);
 # serverExtraFiles ({"<short name>/<folder>/<file>": text}, put there by hand);
 # phpLogExtraFile; noPageCheckLogin; lockHeld (another deploy holding the lock); pageCheckFails,
-# pageCheckAddsLogLines, logStartsAnew (played by the stand-in page check); pinnedInA ({slug:
+# pageCheckAddsLogLines, logStartsAnew, phpLogGoneAfterPageCheck (played by the stand-in page
+# check); pinnedInA ({slug:
 # version}, what commit A's composer.lock pins instead of example-download 1.1.0); dtsPluginInB
 # (commit B's lock also pins DTS's example-release v2.0.0 from its GitHub repository),
 # dtsDistCommit (its download another commit's archive), dtsHeaderVersion (the version its built
