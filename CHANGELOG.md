@@ -6,6 +6,25 @@ changed `site.json` field, and every change to what `bin/check` gives a site's o
 versions follow [Semantic Versioning](https://semver.org/), where below 1.0 a minor version may
 change how a site calls the tools.
 
+## [0.8.2] - 2026-12-02
+
+### Fixed
+
+- The plugin-updates workflow (`site-plugin-updates.yml`) switches on auto-merge for Dependabot's
+  plugin updates only when the site's `main` requires both `check / check` and `check / dev-site`
+  (its branch protection, read from GitHub). On a `main` that required no checks, GitHub's
+  auto-merge merged at once, before the checks had finished. Now the job fails, naming the checks
+  `main` does not require, and the pull request waits for the user. A site whose `main` is
+  protected as the starter's `docs/GITHUB_SETTINGS.md` says sees no change.
+- The scripts' checker (`tools/js-check`) locks `cross-spawn` 7.1.2 instead of 7.0.6, for advisory
+  GHSA-ghv9-86vm-4v8m, which failed `bin/check`'s npm audit. Its `package.json` is unchanged.
+
+### Changed
+
+- The two required checks' names are in `tools/required-checks.sh`, shared by `bin/deploy` and the
+  plugin-updates workflow. `bin/deploy` stops when it cannot load that file, instead of going on
+  with no required checks.
+
 ## [0.8.1] - 2026-11-30
 
 ### Added
@@ -356,7 +375,8 @@ change how a site calls the tools.
   PHPCSUtils 1.2.3, PHPCSExtra 1.5.1, PHPStan 2.3.5, PHPStan for WordPress 2.0.4 and the
   WordPress stubs 7.1.2.
 
-[Unreleased]: https://github.com/direct-technical-solutions/dts-site-tools/compare/v0.8.1...HEAD
+[Unreleased]: https://github.com/direct-technical-solutions/dts-site-tools/compare/v0.8.2...HEAD
+[0.8.2]: https://github.com/direct-technical-solutions/dts-site-tools/compare/v0.8.1...v0.8.2
 [0.8.1]: https://github.com/direct-technical-solutions/dts-site-tools/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/direct-technical-solutions/dts-site-tools/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/direct-technical-solutions/dts-site-tools/compare/v0.6.0...v0.7.0

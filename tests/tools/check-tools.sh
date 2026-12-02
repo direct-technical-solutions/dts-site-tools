@@ -445,6 +445,7 @@ run_tools_tests() {
   run_check "The tests left out for a site, with and without a contact form" tools_test left-out-tests
   run_check "Each site's own downloaded plugins read (SITE_DIR)" tools_test site-packages-dir
   run_check "The workflows' pin on known examples" tools_test tools-pin
+  run_check "The required checks read from a branch, on known examples" tools_test required-checks
   run_check "The plugin checks' rules on known examples" tools_test plugin-check
   run_check "The tools' lock-file update, with no site" tools_test tools-update
 }

@@ -1,0 +1,9 @@
+{
+  "description": "tools/required-checks.sh missing, though both checks passed: refused before anything is copied, since without it no check would be required.",
+  "place": "staging",
+  "missingToolsFile": "required-checks.sh",
+  "checks": { "{B}": [["check / check", "success"], ["check / dev-site", "success"]] },
+  "expectStatus": 1,
+  "expectOutputNaming": ["tools/required-checks.sh"],
+  "expectWrites": []
+}
