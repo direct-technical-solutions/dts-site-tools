@@ -21,6 +21,7 @@
 # checks}); notes ({short name: commit or text}, the note on each stand-in server); unreachable
 # (short names that do not answer); githubDown; workingCopy ("modified" or "untracked");
 # noDeploySection; noStaging; answer (typed at the question, "yes" when left out); missingTool;
+# missingToolsFile (a file of the tools' tools/ folder left out of the repository);
 # sshConfigFile (a file made in the situation's folder and passed with --ssh-config); workingCopy
 # "broken" (an index git cannot read); expectSshNaming (text the ssh command must hold, {work}
 # for the situation's folder); serverPluginVersion ({short name: version} of example-download
@@ -72,12 +73,7 @@ make_repository() {
   local work="$1" scenario="$2"
   in_git init -q --bare "$work/origin.git"
   in_git init -q "$work/repo"
-  mkdir -p "$work/repo/bin" "$work/repo/tools"
-  cp "$TOOLS_DIR/bin/deploy" "$work/repo/bin/"
-  # The page check, a stand-in here: bin/deploy runs the one beside it.
-  cp "$HERE/fakes/site-check" "$work/repo/bin/site-check"
-  cp "$TOOLS_DIR/tools/paths.sh" "$TOOLS_DIR/tools/site-settings.sh" "$TOOLS_DIR/tools/site-settings.jq" "$TOOLS_DIR/tools/plugin-header.sh" \
-    "$TOOLS_DIR/tools/site-packages.sh" "$TOOLS_DIR/tools/versions.sh" "$work/repo/tools/"
+  copy_tools "$work/repo" "$scenario"
   site_settings_for "$scenario" >"$work/repo/site.json"
   write_site_code "$work/repo"
   # pinnedInA: commit A's lock pins other plugins or versions; B pins the usual one.
@@ -90,6 +86,21 @@ make_repository() {
   in_git -C "$work/repo" add -A && in_git -C "$work/repo" commit -qm "B: a change"
   in_git -C "$work/repo" remote add origin "$work/origin.git"
   in_git -C "$work/repo" push -q origin main
+}
+
+# bin/deploy and the tools files it reads; missingToolsFile leaves one of them out, as in a broken
+# tools install.
+copy_tools() {
+  local repo="$1" scenario="$2" missing_tools_file
+  mkdir -p "$repo/bin" "$repo/tools"
+  cp "$TOOLS_DIR/bin/deploy" "$repo/bin/"
+  # The page check, a stand-in here: bin/deploy runs the one beside it.
+  cp "$HERE/fakes/site-check" "$repo/bin/site-check"
+  cp "$TOOLS_DIR/tools/paths.sh" "$TOOLS_DIR/tools/site-settings.sh" "$TOOLS_DIR/tools/site-settings.jq" "$TOOLS_DIR/tools/plugin-header.sh" \
+    "$TOOLS_DIR/tools/site-packages.sh" "$TOOLS_DIR/tools/versions.sh" "$TOOLS_DIR/tools/required-checks.sh" \
+    "$repo/tools/"
+  missing_tools_file="$(jq -r '.missingToolsFile // empty' "$scenario")"
+  [[ -z "$missing_tools_file" ]] || rm "$repo/tools/$missing_tools_file"
 }
 
 # The site's own theme and plugin, and site-packages/ pinning the downloaded plugin.

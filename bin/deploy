@@ -66,12 +66,15 @@ source "$TOOLS_DIR/tools/site-packages.sh"
 # shellcheck source=tools/versions.sh
 source "$TOOLS_DIR/tools/versions.sh"
 
-# The check runs that must pass before code reaches a server: the two jobs of the shared
-# site-check.yml, which GitHub names "<caller's job> / <called job>" since the site's check.yml
-# (written by bin/tools-pin) calls it from its job "check" (seen in the first site's run). The same
-# for every site. A commit tested before a site called the shared workflow
-# has only the old names ("check", "dev-site") and is refused until its checks run again.
-readonly REQUIRED_CHECKS=("check / check" "check / dev-site")
+# The check runs that must pass before code reaches a server (REQUIRED_CHECKS). A commit tested
+# before a site called the shared workflow has only the old names ("check", "dev-site") and is
+# refused until its checks run again. Without -e a failed source would go on with no required
+# checks and pass every commit, so it stops here instead.
+# shellcheck source=tools/required-checks.sh
+source "$TOOLS_DIR/tools/required-checks.sh" || {
+  printf 'FAILED: could not load tools/required-checks.sh, so no commit can be checked\n' >&2
+  exit 1
+}
 readonly MAIN_BRANCH="main"
 # The note on the server saying which commit a place runs: a folder of its own for each place's
 # key, outside the web folders, holding one file whose first line is the commit.

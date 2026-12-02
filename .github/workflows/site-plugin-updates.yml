@@ -4,10 +4,12 @@
 # main that changes nothing but site-packages/, and in its lock file nothing but WordPress.org
 # plugins, whose files the dev site checks against WordPress.org's checksums. Anything else
 # (composer/installers, which runs code as Composer installs; any tool, the tools' own release
-# included) waits for the user's review. It switches on GitHub's auto-merge, by squash; the
-# required checks still decide, and the merge changes nothing on staging or live, which get a
-# tested version only when the user deploys. A pull request that fails, or falls behind main, stays
-# open, and the weekly versions check opens an issue about it after a few days.
+# included) waits for the user's review. It switches on GitHub's auto-merge, by squash, only when
+# main requires the site's two checks (tools/required-checks.sh), since auto-merge waits for nothing
+# else; otherwise the job fails and the pull request waits for the user. The merge changes nothing
+# on staging or live, which get a tested version only when the user deploys. A pull request that
+# fails, or falls behind main, stays open, and the weekly versions check opens an issue about it
+# after a few days.
 #
 # Nothing from the pull request runs here: the checkout is main's own code (the base commit), the
 # tools are installed from main's lock file, and the pull request's lock file is fetched as data
@@ -90,6 +92,16 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
+          # Auto-merge waits only for the checks main requires: on a main that requires none it
+          # would merge at once. A failed read stops the job here (bash -e), so nothing merges.
+          gh api "repos/$REPOSITORY/branches/main" > "$RUNNER_TEMP/main-branch.json"
+          missing="$(bash -c 'source vendor/dts/site-tools/tools/required-checks.sh && required_checks_missing_from_branch "$1"' _ "$RUNNER_TEMP/main-branch.json")"
+          if [ -n "$missing" ]; then
+            printf 'main does not require these checks, so GitHub would merge without waiting for them; the pull request waits for the user:\n'
+            printf '  %s\n' "$missing"
+            printf 'Protect main as the starter'"'"'s docs/GITHUB_SETTINGS.md says (Branches), then run this job again.\n'
+            exit 1
+          fi
           commits="$(gh api "repos/$REPOSITORY/pulls/$PR_NUMBER/commits" --jq 'length')"
           if [ "$commits" != 1 ]; then
             printf 'The pull request has %s commits, not Dependabot'"'"'s one, so it waits for the user.\n' "$commits"
